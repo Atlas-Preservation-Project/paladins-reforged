@@ -89,7 +89,7 @@ const hirezLogo = `<svg id="hirez-logo" xmlns="http://www.w3.org/2000/svg" viewB
                           }
                         : {})}
                 >
-                    <div>{link.label}</div>
+                    {link.label}
                     {link.external && <i class="icon-link-out"></i>}
                 </a>
             ))}
@@ -275,16 +275,7 @@ const hirezLogo = `<svg id="hirez-logo" xmlns="http://www.w3.org/2000/svg" viewB
         font-size: 1.5rem;
         line-height: 1.7rem;
     }
-    .super-nav,
-    .super-nav *,
-    .super-nav :after,
-    .super-nav :before {
-        box-sizing: border-box;
-    }
-    :where(.super-nav *) {
-        position: relative;
-        z-index: 2;
-    }
+
     .super-nav i {
         font-family: SuperNav !important;
         speak: none;
@@ -350,6 +341,11 @@ const hirezLogo = `<svg id="hirez-logo" xmlns="http://www.w3.org/2000/svg" viewB
     @media (max-width: 1199px) {
         .super-nav .page-freeze.active {
             display: block;
+        }
+
+        .super-nav .home-link {
+            background-color: transparent;
+            margin: 0 auto;
         }
     }
     .super-nav a {
@@ -443,9 +439,9 @@ const hirezLogo = `<svg id="hirez-logo" xmlns="http://www.w3.org/2000/svg" viewB
             width: 75vw;
         }
         .super-nav .links-container.active {
-            -webkit-transform: translateX(0);
-            transform: translateX(0);
-        }
+                -webkit-transform: translateX(0);
+                transform: translateX(0)
+            }
         .super-nav .links-container__group {
             flex-direction: column;
             overflow-y: scroll;
@@ -1221,6 +1217,10 @@ const hirezLogo = `<svg id="hirez-logo" xmlns="http://www.w3.org/2000/svg" viewB
         to {
             opacity: 1;
         }
+    }
+
+    .super-nav .download-link:hover {
+        background: #37a5a0;
     }
 </style>
 
