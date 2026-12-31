@@ -1,0 +1,1327 @@
+---
+const links = [
+    { label: "News", href: "/news/" },
+    { label: "Learn", href: "/learn/" },
+    { label: "Champions", href: "/champions/" },
+    { label: "Store", href: "/store/", external: true },
+    { label: "Download", href: "/download/" },
+];
+const more = [
+    { label: "Support", href: "https://support.hirezstudios.com/" },
+    {
+        label: "Paladins Wiki",
+        href: "https://paladins.gamepedia.com/",
+    },
+    {
+        label: "Esports Wiki",
+        href: "https://paladins-esports.fandom.com/",
+    },
+];
+const games = [
+    {
+        name: "SMITE",
+        href: "https://www.smitegame.com/",
+        img: "/assets/info/ExploreGamesSMITELogo_158x91.png",
+    },
+    {
+        name: "Rogue Company",
+        href: "https://www.roguecompany.com/",
+        img: "/assets/info/roco-logo.png",
+    },
+    {
+        name: "Realm Royale",
+        href: "https://www.realmroyale.com/",
+        img: "/assets/info/realm-royale-logo.png",
+    },
+];
+const languages = [
+    "English",
+    "Français",
+    "Deutsch",
+    "Español",
+    "Polski",
+    "Русский",
+    "Português do Brasil",
+    "Türkçe",
+];
+const hirezLinks = [
+    ["Home", "https://www.hirezstudios.com/"],
+    ["Careers", "https://www.hirezstudios.com/careers"],
+    ["Studios", "https://www.hirezstudios.com/studio-tours"],
+    ["Press", "https://www.hirezstudios.com/press"],
+    ["Events", "https://www.hirezstudios.com/events"],
+    ["Legal", "https://www.hirezstudios.com/legal"],
+    ["Support", "https://support.hirezstudios.com/en/"],
+];
+const account = "https://www.hirezstudios.com/my-account";
+
+// Logo de HiRez (se reutiliza en 3 sitios; el CSS lo referencia como #hirez-logo)
+const hirezLogo = `<svg id="hirez-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 293.1 70.2"><path d="M0.9,0h9.9v16.5h31V0h10v42.6h-10V24.3h-31v18.3H0.9V0z"></path><path d="M73.6,0h9.9v42.6h-9.9V0z"></path><path d="M99.4,16.4h10.2v8.5H99.4V16.4z"></path><path d="M124.6,0h36.5c3.3,0,5.7,0.6,7.3,1.9c1.5,1.3,2.3,3.4,2.3,6.4v10c0,3-0.8,5.1-2.3,6.4c-1.5,1.3-4,1.9-7.3,1.9h-5.6	l19.7,16.1H161l-17.2-16.1h-9.4v16.1h-9.7V0z M134.4,7.4v11.9h22.3c1.5,0,2.7-0.2,3.4-0.6c0.7-0.4,1.1-1.3,1.1-2.8v-5.1	c0-1.4-0.4-2.4-1.1-2.8c-0.7-0.4-1.8-0.6-3.4-0.6H134.4z"></path><path d="M190.9,0h43.6v7.3h-33.7v9.5h19.7V24h-19.7v10.6h34.1v8h-44V0z"></path><path d="M247.4,38l29.8-30.4h-26.8V0h42.8v4.2l-30.2,30.4h30.2v8h-45.8V38z"></path><path d="M16.4,54.9H3.8v4.6h11.5c1.7,0,2.8,0.3,3.4,0.9c0.6,0.6,0.9,1.7,0.9,3.4v2.1c0,1.7-0.3,2.8-0.9,3.4 c-0.6,0.6-1.8,0.9-3.5,0.9H4.4c-1.7,0-2.9-0.3-3.5-0.9C0.3,68.7,0,67.6,0,65.9v-0.5l3.1-0.6v2.7h13.5v-5H5.1 c-1.7,0-2.8-0.3-3.5-0.9c-0.6-0.6-0.9-1.7-0.9-3.4v-1.7c0-1.6,0.3-2.8,0.9-3.4c0.6-0.6,1.8-0.9,3.5-0.9h10c1.7,0,2.8,0.3,3.5,0.9 c0.6,0.6,1,1.6,1,3.1v0.4l-3.1,0.7V54.9z"></path><path d="M56.9,54.9v15.3h-3.4V54.9H45v-2.7h20.4v2.7H56.9z"></path><path d="M94.6,52.2v15.2h13.1V52.2h3.4v13.7c0,1.7-0.3,2.8-0.9,3.4c-0.6,0.6-1.8,0.9-3.5,0.9H95.6c-1.7,0-2.9-0.3-3.5-0.9 c-0.6-0.6-0.9-1.7-0.9-3.3V52.2H94.6z"></path><path d="M151.9,52.2c1.7,0,3.1,0.1,4.3,0.3c1.2,0.2,2.1,0.6,2.9,1c1.2,0.8,2.2,1.8,2.9,3.2c0.7,1.3,1,2.8,1,4.4 c0,3-0.9,5.3-2.7,6.8c-1.8,1.5-4.6,2.2-8.3,2.2h-10.3V52.2H151.9z M151.5,54.9h-6.6v12.6h6.6c2.9,0,5-0.5,6.2-1.5 c1.2-1,1.8-2.6,1.8-4.9c0-2.2-0.6-3.8-1.9-4.8C156.5,55.4,154.4,54.9,151.5,54.9z"></path><path d="M195,70.2h-3.4V52.3h3.4V70.2z"></path><path d="M223.6,56.5c0-1.6,0.3-2.8,0.9-3.4c0.6-0.6,1.8-0.9,3.5-0.9h13c1.7,0,2.9,0.3,3.5,0.9c0.6,0.6,0.9,1.7,0.9,3.4v9.4 c0,1.6-0.3,2.8-0.9,3.3c-0.6,0.6-1.8,0.9-3.5,0.9h-13c-1.7,0-2.9-0.3-3.5-0.9c-0.6-0.6-0.9-1.7-0.9-3.4V56.5z M226.9,67.4h15V54.9 h-15V67.4z"></path><path d="M289.8,54.9h-12.6v4.6h11.5c1.7,0,2.8,0.3,3.4,0.9c0.6,0.6,0.9,1.7,0.9,3.4v2.1c0,1.7-0.3,2.8-0.9,3.4 c-0.6,0.6-1.8,0.9-3.5,0.9h-10.9c-1.7,0-2.9-0.3-3.5-0.9c-0.6-0.6-0.9-1.7-0.9-3.4v-0.5l3.1-0.6v2.7H290v-5h-11.5 c-1.7,0-2.8-0.3-3.5-0.9c-0.6-0.6-0.9-1.7-0.9-3.4v-1.7c0-1.6,0.3-2.8,0.9-3.4c0.6-0.6,1.8-0.9,3.5-0.9h10c1.7,0,2.8,0.3,3.5,0.9 c0.6,0.6,1,1.6,1,3.1v0.4l-3.1,0.7V54.9z"></path></svg>`;
+---
+
+<section class="super-nav">
+    <div class="page-freeze"></div>
+
+    <div class="burger-container">
+        <div class="burger-icon">
+            <div class="burger-icon-wing burger-icon-wing--tl"></div>
+            <div class="burger-icon-wing burger-icon-wing--tr"></div>
+            <div class="burger-icon-wing burger-icon-wing--m"></div>
+            <div class="burger-icon-wing burger-icon-wing--br"></div>
+            <div class="burger-icon-wing burger-icon-wing--bl"></div>
+        </div>
+    </div>
+
+    <a class="home-link" href="/" aria-label="Paladins"></a>
+
+    <div class="links-container">
+        <a class="home-link mobile-logo" href="/" aria-label="Paladins"></a>
+
+        <div class="links-container__group">
+            {links.map((link) => (
+                <a
+                    href={link.href}
+                    {...(link.external
+                        ? {
+                              target: "_blank",
+                              rel: "noopener noreferrer",
+                              class: "no-flex",
+                          }
+                        : {})}
+                >
+                    <div>{link.label}</div>
+                    {link.external && <i class="icon-link-out"></i>}
+                </a>
+            ))}
+
+            <div class="links-container__group__more">
+                <p>More</p>
+                <i class="icon-arrow-next more"></i>
+                <div class="dropdown">
+                    <div class="back">
+                        <i class="icon-arrow-next"></i>
+                        <p>Back</p>
+                    </div>
+                    {more.map((m) => (
+                        <a href={m.href} target="_blank">
+                            {m.label}
+                            <i class="icon-link-out"></i>
+                        </a>
+                    ))}
+                </div>
+            </div>
+
+            <div class="hire-logo-mobile">
+                <div class="hirez-logo-wrapper">
+                    <div>
+                        <Fragment set:html={hirezLogo} />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="settings-container">
+        <div class="setting games">
+            <i class="icon-games"></i>
+            <div class="games-list fade-in">
+                {games.map((g) => (
+                    <a
+                        class="game"
+                        href={g.href}
+                        target="_blank"
+                        aria-label={g.name}
+                        style={`background-image:url(${g.img})`}
+                    ></a>
+                ))}
+            </div>
+        </div>
+
+        <div class="setting language">
+            <i class="icon-globe"></i>
+            <div class="languages-list list fade-in">
+                {languages.map((l) => (
+                    <div class="dropdown-element">
+                        <p>{l}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+
+        <div class="setting account">
+            <i class="icon-profile"></i>
+            <div class="account-list fade-in">
+                <a href={account} class="dropdown-element">
+                    <i class="icon-cog"></i>
+                    <p>Account Settings</p>
+                </a>
+                <a href={`${account}/#create-account`} class="dropdown-element">
+                    <i class="icon-new-account"></i>
+                    <p>Create Free Account</p>
+                </a>
+                <a
+                    href="https://www.hirezstudios.com/"
+                    class="account-list-footer"
+                >
+                    <div>
+                        <Fragment set:html={hirezLogo} />
+                    </div>
+                </a>
+            </div>
+
+            <div class="account-list-mobile">
+                <div class="account-list-mobile__height-wrapper">
+                    <div class="hirez-logo-account-mobile">
+                        <div>
+                            <Fragment set:html={hirezLogo} />
+                        </div>
+                    </div>
+                    <div class="account-list-mobile__content">
+                        <div class="account-list-links">
+                            <div class="dropdown-element" data-open="languages">
+                                <i class="icon-globe"></i>
+                                <p>Language</p>
+                                <i class="icon-arrow-next"></i>
+                            </div>
+                            <a
+                                href={`${account}/#create-account`}
+                                target="_blank"
+                                class="dropdown-element"
+                            >
+                                <i class="icon-new-account"></i>
+                                <p>Create Free Account</p>
+                            </a>
+                            <a
+                                href={account}
+                                target="_blank"
+                                class="dropdown-element"
+                            >
+                                <i class="icon-cog"></i>
+                                <p>Account Settings</p>
+                            </a>
+                            <div class="dropdown-element" data-open="games">
+                                <i class="icon-games"></i>
+                                <p>Games</p>
+                                <i class="icon-arrow-next"></i>
+                            </div>
+                        </div>
+                        <div class="hirez-site-links">
+                            {hirezLinks.map(([label, href]) => (
+                                <a
+                                    href={href}
+                                    target="_blank"
+                                    class="dropdown-element"
+                                >
+                                    <p>{label}</p>
+                                </a>
+                            ))}
+                        </div>
+                        <a class="hirez-nav-footer" href="/play-for-free/">
+                            <p>
+                                Play <span>Free</span>
+                            </p>
+                        </a>
+
+                        <div class="languages-list list" data-list="languages">
+                            <div class="dropdown-element back">
+                                <i class="icon-arrow-next"></i>
+                                <p>Back</p>
+                            </div>
+                            {languages.map((l) => (
+                                <div class="dropdown-element">
+                                    <p>{l}</p>
+                                </div>
+                            ))}
+                        </div>
+                        <div class="games-list list" data-list="games">
+                            <div class="dropdown-element back">
+                                <i class="icon-arrow-next"></i>
+                                <p>Back</p>
+                            </div>
+                            {games.map((g) => (
+                                <a
+                                    href={g.href}
+                                    class="dropdown-element"
+                                    target="_blank"
+                                >
+                                    <p>{g.name}</p>
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a class="download-link" href="/play-for-free/">
+        <span>Play Free</span>
+    </a>
+</section>
+<style is:global>
+    @import url("https://fonts.googleapis.com/css?family=Open+Sans:300,400,700");
+    @import url("https://fonts.googleapis.com/css?family=Montserrat:100,300,400,500,700");
+    @import url("https://fonts.googleapis.com/css?family=Roboto:400,500,700");
+    /* Base global que el navbar asume (muévelo a tu CSS global si ya lo tienes) */
+    html {
+        font-size: 10px;
+        overflow-x: hidden;
+    }
+    body {
+        margin: 0;
+        background: #0e222b;
+        color: #fff;
+        font-family: "Open Sans", sans-serif;
+        font-size: 1.5rem;
+        line-height: 1.7rem;
+    }
+    .super-nav,
+    .super-nav *,
+    .super-nav :after,
+    .super-nav :before {
+        box-sizing: border-box;
+    }
+    :where(.super-nav *) {
+        position: relative;
+        z-index: 2;
+    }
+    .super-nav i {
+        font-family: SuperNav !important;
+        speak: none;
+        font-style: normal;
+        font-weight: 400;
+        font-variant: normal;
+        text-transform: none;
+        line-height: 1;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    @font-face {
+        font-family: SuperNav;
+        font-style: normal;
+        font-weight: 400;
+        src: url(data:font/woff;base64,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);
+    }
+    .icon-cog:before {
+        content: "";
+    }
+    .icon-link-out:before {
+        content: "";
+    }
+    .icon-new-account:before {
+        content: "";
+    }
+    .icon-arrow-next:before {
+        content: "";
+    }
+    .icon-games:before {
+        content: "";
+    }
+    .icon-profile:before {
+        content: "";
+    }
+    .icon-globe:before {
+        content: "";
+    }
+    .super-nav {
+        align-items: center;
+        background: #081519;
+        color: #fff;
+        display: flex;
+        font-family: Roboto, sans-serif;
+        font-size: 1.2rem;
+        font-weight: 500;
+        height: 5.6rem;
+        letter-spacing: 2px;
+        position: fixed;
+        text-transform: uppercase;
+        top: 0;
+        width: 100%;
+        z-index: 100;
+    }
+    .super-nav .page-freeze {
+        display: none;
+        background-color: rgba(0, 0, 0, 0.5);
+        top: 5.6rem;
+        height: 100vh;
+        position: absolute;
+        width: 100vw;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .page-freeze.active {
+            display: block;
+        }
+    }
+    .super-nav a {
+        color: #fff;
+        outline: none;
+        -webkit-transition: color 0.1s ease-in-out;
+        transition: color 0.1s ease-in-out;
+    }
+    .super-nav a:hover {
+        color: #21f3e9;
+    }
+    .super-nav .home-link {
+        background-color: #0e222b;
+        background-image: url(/assets/paladins-logo-brand.png);
+        background-position: 50%;
+        background-repeat: no-repeat;
+        background-size: 80%;
+        height: 100%;
+        margin-right: 1.5rem;
+        width: 13.3rem;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .home-link {
+            background-color: transparent;
+            margin: 0 auto;
+        }
+    }
+    .super-nav .home-link.mobile-logo {
+        background-size: contain;
+        border-bottom: none !important;
+        border-top: none;
+        display: none;
+        height: 9rem;
+        margin: 0 auto 7rem;
+        max-width: 40rem;
+        padding: 0;
+        top: 5rem;
+        width: 75%;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .home-link.mobile-logo {
+            display: block;
+        }
+    }
+    .super-nav .links-container {
+        display: flex;
+        height: 100%;
+    }
+    .super-nav .links-container .hirez-logo-wrapper {
+        background-color: rgba(0, 0, 0, 0.1);
+        border-top: 1px solid hsla(0, 0%, 100%, 0.1);
+        padding: 4rem 0;
+    }
+    .super-nav .links-container .hire-logo-mobile {
+        display: none;
+        margin: auto 0 0;
+        text-align: center;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .links-container .hire-logo-mobile {
+            display: block;
+        }
+    }
+    .super-nav .links-container .hire-logo-mobile #hirez-logo {
+        fill: hsla(0, 0%, 100%, 0.2);
+        width: 55%;
+    }
+    .super-nav .links-container__group {
+        display: flex;
+        height: 100%;
+        position: relative;
+    }
+    .super-nav .links-container__group .no-flex i {
+        margin-top: -2px;
+        padding-left: 0.5rem;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .links-container {
+            background: #081519;
+            flex-direction: column;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            -webkit-transform: translateX(-100%);
+            transform: translateX(-100%);
+            transition: -webkit-transform 0.1s ease-in;
+            transition: transform 0.1s ease-in;
+            transition:
+                transform 0.1s ease-in,
+                -webkit-transform 0.1s ease-in;
+            width: 75vw;
+        }
+        .super-nav .links-container.active {
+            -webkit-transform: translateX(0);
+            transform: translateX(0);
+        }
+        .super-nav .links-container__group {
+            flex-direction: column;
+            overflow-y: scroll;
+            padding-top: 5rem;
+        }
+        .super-nav .links-container .site-logo {
+            display: block;
+        }
+    }
+    .super-nav .links-container__group__more {
+        align-items: center;
+        cursor: pointer;
+        display: flex;
+        padding: 0 1.5rem;
+        position: relative;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .links-container__group__more {
+            align-items: center;
+            justify-content: space-between;
+            min-height: 3.5rem;
+            padding-right: 2rem;
+            position: static;
+        }
+        .super-nav .links-container__group__more:hover {
+            background-color: hsla(0, 0%, 100%, 0.1);
+        }
+    }
+    .super-nav .links-container__group__more p {
+        color: #7297a8;
+        font-weight: 400;
+        margin: 0 1rem 0 0;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .links-container__group__more p {
+            padding: 1.5rem 0 1.5rem 0.5rem;
+        }
+    }
+    .super-nav .links-container__group__more i.icon-arrow-next {
+        color: #7297a8;
+        -webkit-transform: rotate(90deg);
+        transform: rotate(90deg);
+        transition: -webkit-transform 0.1s ease-in;
+        transition: transform 0.1s ease-in;
+        transition:
+            transform 0.1s ease-in,
+            -webkit-transform 0.1s ease-in;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .links-container__group__more i.icon-arrow-next {
+            -webkit-transform: rotate(-180deg);
+            transform: rotate(-180deg);
+        }
+        .super-nav .links-container__group__more i.icon-arrow-next.events,
+        .super-nav .links-container__group__more i.icon-arrow-next.more {
+            -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+        }
+    }
+    .super-nav .links-container__group__more .dropdown {
+        background: #081519;
+        display: flex;
+        flex-direction: column;
+        left: 0;
+        opacity: 0;
+        pointer-events: none;
+        position: absolute;
+        top: 5.6rem;
+        transition:
+            opacity 0.1s ease-in,
+            background-color 0.1s ease-in;
+        width: 25rem;
+    }
+    .super-nav .links-container__group__more .dropdown .back {
+        border-top: 1px solid hsla(0, 0%, 100%, 0.1);
+        display: none;
+        padding-left: 1.5rem;
+    }
+    .super-nav .links-container__group__more .dropdown .back p {
+        text-align: center;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .links-container__group__more .dropdown {
+            display: flex;
+            height: 100%;
+            opacity: 1;
+            pointer-events: auto;
+            top: 5rem;
+            -webkit-transform: translateX(-100%);
+            transform: translateX(-100%);
+            transition: -webkit-transform 0.1s ease-in;
+            transition: transform 0.1s ease-in;
+            transition:
+                transform 0.1s ease-in,
+                -webkit-transform 0.1s ease-in;
+            width: 100%;
+        }
+        .super-nav .links-container__group__more .dropdown.active {
+            -webkit-transform: translateX(0);
+            transform: translateX(0);
+        }
+        .super-nav .links-container__group__more .dropdown .back {
+            align-items: center;
+            cursor: pointer;
+            display: flex;
+        }
+        .super-nav .links-container__group__more .dropdown .back:hover {
+            background-color: hsla(0, 0%, 100%, 0.1);
+            padding-right: 0;
+        }
+        .super-nav
+            .links-container__group__more
+            .dropdown
+            .back:hover
+            i.icon-arrow-next {
+            -webkit-transform: rotate(-180deg);
+            transform: rotate(-180deg);
+        }
+        .super-nav
+            .links-container__group__more
+            .dropdown
+            .back:hover
+            i.icon-arrow-next.events,
+        .super-nav
+            .links-container__group__more
+            .dropdown
+            .back:hover
+            i.icon-arrow-next.more {
+            -webkit-transform: rotate(0);
+            transform: rotate(0);
+        }
+        .super-nav
+            .links-container__group__more
+            .dropdown
+            .back
+            i.icon-arrow-next {
+            padding-left: 0;
+            -webkit-transform: rotate(-180deg);
+            transform: rotate(-180deg);
+        }
+        .super-nav
+            .links-container__group__more
+            .dropdown
+            .back
+            i.icon-arrow-next.events,
+        .super-nav
+            .links-container__group__more
+            .dropdown
+            .back
+            i.icon-arrow-next.more {
+            -webkit-transform: rotate(0);
+            transform: rotate(0);
+        }
+        .super-nav .links-container__group__more .dropdown .back p {
+            padding: 1.5rem 2.5rem;
+        }
+    }
+    .super-nav .links-container__group__more .dropdown a {
+        display: flex;
+        justify-content: space-between;
+        padding: 1rem 1rem 1rem 1.5rem;
+    }
+    .super-nav .links-container__group__more:hover i.icon-arrow-next {
+        -webkit-transform: rotate(-90deg);
+        transform: rotate(-90deg);
+    }
+    @media (max-width: 1199px) {
+        .super-nav .links-container__group__more:hover i.icon-arrow-next {
+            -webkit-transform: rotate(-180deg);
+            transform: rotate(-180deg);
+        }
+        .super-nav .links-container__group__more:hover i.icon-arrow-next.events,
+        .super-nav .links-container__group__more:hover i.icon-arrow-next.more {
+            -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+        }
+    }
+    .super-nav .links-container__group__more:hover .dropdown {
+        opacity: 1;
+        pointer-events: auto;
+        z-index: 9999;
+    }
+    .super-nav .links-container__group__more:hover a {
+        background-color: hsla(0, 0%, 100%, 0);
+        border-bottom: none;
+    }
+    .super-nav .links-container__group__more:hover a:after {
+        content: none;
+        height: 100%;
+        left: 0;
+        width: 3px;
+    }
+    .super-nav .links-container__group__more:hover a:hover {
+        background-color: #0e222b;
+        padding: 1rem 1rem 1rem 1.5rem;
+    }
+    .super-nav .links-container__group__more:hover a:hover:after {
+        content: "";
+        height: 100%;
+        width: 3px;
+    }
+    .super-nav .links-container a {
+        align-items: center;
+        display: flex;
+        padding: 0 1.5rem;
+        position: relative;
+        font-weight: 300;
+        color: #7297a8;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .links-container a {
+            border-top: 1px solid hsla(0, 0%, 100%, 0.1);
+            font-size: 1.2rem;
+            font-weight: 400;
+            line-height: 1.7;
+            min-height: 3.5rem;
+            padding: 1rem 0 1rem 2rem;
+        }
+        .super-nav .links-container a:last-of-type {
+            border-bottom: 1px solid hsla(0, 0%, 100%, 0.1);
+        }
+    }
+    .super-nav .links-container a.active {
+        border-bottom: 4px solid #21f3e9;
+        box-sizing: content-box;
+        color: #21f3e9;
+        padding-top: 3px;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .links-container a.active {
+            border-bottom: none;
+            padding-top: 2rem;
+        }
+    }
+    .super-nav .links-container a.active:after {
+        content: none;
+    }
+    .super-nav .links-container a:after {
+        background-color: #21f3e9;
+        bottom: 0;
+        content: "";
+        height: 4px;
+        left: 50%;
+        position: absolute;
+        -webkit-transition: none;
+        transition: none;
+        width: 0;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .links-container a:after {
+            content: none;
+        }
+    }
+    .super-nav .links-container a:hover {
+        color: #fff;
+    }
+    .super-nav .links-container a:hover:after {
+        left: 0;
+        transition:
+            width 0.1s ease-in-out,
+            left 0.1s ease-in-out;
+        width: 100%;
+    }
+    .super-nav .settings-container {
+        align-items: center;
+        background-color: #0e222b;
+        display: flex;
+        height: 100%;
+        margin-left: auto;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .settings-container {
+            margin-left: 0;
+        }
+    }
+    .super-nav .settings-container i {
+        color: #7297a8;
+        font-size: 2.2rem;
+        margin: 0 auto;
+    }
+    .super-nav .settings-container .setting {
+        align-items: center;
+        background-color: hsla(0, 0%, 100%, 0.05);
+        cursor: pointer;
+        display: flex;
+        height: 100%;
+        margin: 0 1px;
+        position: relative;
+        -webkit-transition: none;
+        transition: none;
+        width: 5rem;
+        z-index: 2;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .settings-container .setting.games,
+        .super-nav .settings-container .setting.language {
+            display: none;
+        }
+        .super-nav .settings-container .setting.account {
+            margin: 0;
+        }
+    }
+    .super-nav .settings-container .setting:hover {
+        background-color: hsla(0, 0%, 100%, 0.1);
+        transition: background-color 0.1s ease-in-out;
+    }
+    .super-nav .settings-container .setting:first-of-type {
+        margin-left: 0;
+    }
+    .super-nav .settings-container .setting.active {
+        background-color: #fff;
+        transition: none;
+    }
+    .super-nav .settings-container .setting.active:not(.games) i {
+        color: #1e3372;
+    }
+    .super-nav .settings-container .setting.active.games {
+        background-color: #000;
+        position: static;
+    }
+    .super-nav .settings-container .setting .games-list {
+        background-color: rgba(0, 0, 0, 0.9);
+        display: none;
+        height: 38rem;
+        justify-content: center;
+        left: 0;
+        padding-top: 3rem;
+        position: absolute;
+        top: 5.6rem;
+        width: 100vw;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .settings-container .setting .games-list {
+            padding-top: 0;
+        }
+    }
+    .super-nav .settings-container .setting .games-list.active {
+        display: flex;
+    }
+    .super-nav .settings-container .setting .games-list .game {
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        height: 30.6rem;
+        margin: 0 1rem;
+        width: 20rem;
+    }
+    .super-nav .settings-container .setting .games-list .game:nth-of-type(3) {
+        border: 1px solid #fff;
+        margin-bottom: -2px;
+    }
+    .super-nav .settings-container .setting .games-list .game:hover {
+        -webkit-filter: brightness(1.2);
+        filter: brightness(1.2);
+    }
+    .super-nav .settings-container .setting .list {
+        background-color: #fff;
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        right: -5.3rem;
+        top: 5.6rem;
+        width: 24.5rem;
+    }
+    .super-nav .settings-container .setting .languages.active .languages-list,
+    .super-nav .settings-container .setting .list.active {
+        display: flex;
+    }
+    .super-nav .settings-container .setting .account-list-mobile {
+        background-color: #fff;
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 5rem);
+        max-width: 45rem;
+        opacity: 0;
+        overflow-x: hidden;
+        overflow-y: scroll;
+        pointer-events: none;
+        position: absolute;
+        right: 0;
+        text-align: center;
+        top: 5.6rem;
+        -webkit-transform: translateX(100%);
+        transform: translateX(100%);
+        transition: -webkit-transform 0.1s ease-in;
+        transition: transform 0.1s ease-in;
+        transition:
+            transform 0.1s ease-in,
+            -webkit-transform 0.1s ease-in;
+        width: 75vw;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .settings-container .setting .account-list-mobile {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            -webkit-transform: translateX(100%);
+            transform: translateX(100%);
+        }
+        .super-nav .settings-container .setting .account-list-mobile.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            -webkit-transform: translateX(0);
+            transform: translateX(0);
+        }
+    }
+    .super-nav
+        .settings-container
+        .setting
+        .account-list-mobile
+        .dropdown-element:last-of-type,
+    .super-nav
+        .settings-container
+        .setting
+        .account-list-mobile
+        .hirez-logo-account-mobile {
+        border-bottom: 1px solid #bcbcbc;
+    }
+    .super-nav .settings-container .setting .account-list-mobile #hirez-logo {
+        fill: #1e3372;
+        margin: 3rem auto;
+        max-width: 35rem;
+        width: 75%;
+    }
+    .super-nav
+        .settings-container
+        .setting
+        .account-list-mobile__height-wrapper {
+        display: block;
+    }
+    .super-nav .settings-container .setting .account-list-mobile__content {
+        display: flex;
+        flex: 1 1;
+        flex-direction: column;
+        position: relative;
+    }
+    .super-nav .settings-container .setting .account-list-mobile i {
+        margin: 0;
+        padding-left: 2rem;
+    }
+    .super-nav .settings-container .setting .account-list-mobile p {
+        color: #1e3372;
+        padding-left: 1rem;
+        text-transform: uppercase;
+    }
+    .super-nav
+        .settings-container
+        .setting
+        .account-list-mobile
+        .hirez-site-links {
+        background-color: hsla(0, 0%, 74%, 0.3);
+    }
+    .super-nav
+        .settings-container
+        .setting
+        .account-list-mobile
+        .hirez-site-links
+        p {
+        color: #474747;
+        padding-left: 2rem;
+    }
+    .super-nav .settings-container .setting .account-list-mobile .list {
+        height: 100%;
+        max-width: 45rem;
+        right: 0;
+        top: 0;
+        transition: -webkit-transform 0.1s ease-in;
+        transition: transform 0.1s ease-in;
+        transition:
+            transform 0.1s ease-in,
+            -webkit-transform 0.1s ease-in;
+        width: 100%;
+    }
+    .super-nav .settings-container .setting .account-list-mobile .back {
+        background-color: #1e3372;
+        margin: 0 !important;
+        padding-left: 1.5rem !important;
+        padding-right: 0 !important;
+    }
+    .super-nav .settings-container .setting .account-list-mobile .back:hover {
+        background-color: #1e3372 !important;
+        border-left: none !important;
+    }
+    .super-nav .settings-container .setting .account-list-mobile .back p {
+        color: #fff !important;
+        width: 100%;
+    }
+    .super-nav .settings-container .setting .account-list-mobile .back i {
+        color: #fff !important;
+        margin: 0;
+        padding-left: 0.5rem;
+        -webkit-transform: rotate(180deg);
+        transform: rotate(180deg);
+    }
+    .super-nav
+        .settings-container
+        .setting
+        .account-list-mobile
+        .icon-arrow-next {
+        font-size: 1.4rem;
+        margin: 0 2rem 0 auto;
+    }
+    .super-nav
+        .settings-container
+        .setting
+        .account-list-mobile
+        .hirez-nav-footer {
+        margin: auto 0 0;
+    }
+    .super-nav
+        .settings-container
+        .setting
+        .account-list-mobile
+        .hirez-nav-footer
+        p {
+        background-color: #21f3e9;
+        color: #fff;
+        font-size: 2rem;
+        font-weight: 300;
+        padding: 3rem 0;
+    }
+    .super-nav
+        .settings-container
+        .setting
+        .account-list-mobile
+        .hirez-nav-footer
+        p
+        span {
+        font-weight: 800;
+    }
+    .super-nav .settings-container .setting .account-list-mobile .list {
+        display: flex;
+        justify-content: flex-start;
+        -webkit-transform: translateX(100%);
+        transform: translateX(100%);
+    }
+    .super-nav .settings-container .setting .account-list-mobile .list.active {
+        -webkit-transform: translateX(0);
+        transform: translateX(0);
+    }
+    .super-nav .settings-container .setting .account-list {
+        background-color: #fff;
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        right: 0;
+        top: 5rem;
+        width: 26rem;
+    }
+    .super-nav .settings-container .setting .account-list.active {
+        display: flex;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .settings-container .setting .account-list.active {
+            display: none;
+        }
+    }
+    .super-nav .settings-container .setting .account-list .account-list-footer {
+        background-color: hsla(0, 0%, 74%, 0.3);
+        text-align: center;
+    }
+    .super-nav .settings-container .setting .account-list #hirez-logo {
+        fill: #1e3372;
+        margin: 2rem auto;
+        max-width: 12rem;
+    }
+    .super-nav .settings-container .setting .account-list i,
+    .super-nav .settings-container .setting .account-list p {
+        color: #1e3372;
+        font-size: 1.4rem;
+        font-weight: 500;
+        padding-left: 1rem;
+    }
+    .super-nav .settings-container .setting .account-list i {
+        font-size: 1.8rem;
+        margin: 0;
+        padding-left: 1rem;
+    }
+    .super-nav .settings-container .setting .dropdown-element {
+        align-items: center;
+        border-bottom: 1px solid #bcbcbc;
+        cursor: pointer;
+        display: flex;
+        height: 4.5rem;
+        margin: 0 0.5rem;
+    }
+    .super-nav .settings-container .setting .dropdown-element.active {
+        background-color: hsla(0, 0%, 74%, 0.3);
+        border-left: 5px solid #1e3372;
+        margin: 0;
+    }
+    .super-nav .settings-container .setting .dropdown-element.active p {
+        color: #1e3372;
+    }
+    .super-nav .settings-container .setting .dropdown-element:last-of-type {
+        border-bottom: none;
+    }
+    .super-nav
+        .settings-container
+        .setting
+        .dropdown-element:hover:not(.active) {
+        background-color: hsla(0, 0%, 74%, 0.3);
+        border-left: 5px solid hsla(0, 0%, 74%, 0.1);
+        margin: 0;
+        padding-right: 0.5rem;
+    }
+    .super-nav
+        .settings-container
+        .setting
+        .dropdown-element:hover:not(.active)
+        p {
+        color: #1e3372;
+    }
+    .super-nav .settings-container .setting p {
+        color: #bcbcbc;
+        font-family: Roboto, sans-serif;
+        font-weight: 500;
+        letter-spacing: 1px;
+        margin: 0;
+        padding-left: 2.5rem;
+        text-transform: none;
+    }
+    .super-nav .download-link {
+        align-items: center;
+        background-color: #21f3e9;
+        color: #081519;
+        display: flex;
+        font-family: Roboto, sans-serif;
+        font-weight: 100;
+        height: 100%;
+        letter-spacing: 1px;
+        overflow: hidden;
+        padding: 0 3rem;
+        position: relative;
+        text-transform: uppercase;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .download-link {
+            display: none;
+        }
+    }
+    .super-nav .download-link span {
+        font-weight: 400;
+        text-align: center;
+        width: 100%;
+    }
+    .super-nav .download-link:after {
+        background: #fff;
+        content: "";
+        height: 155px;
+        left: -75px;
+        opacity: 0.4;
+        position: absolute;
+        top: -50px;
+        -webkit-transform: rotate(15deg);
+        transform: rotate(15deg);
+        transition: all 0.75s cubic-bezier(0.19, 1, 0.22, 1);
+        width: 50px;
+    }
+    .super-nav .download-link:hover {
+        color: #fff;
+    }
+    .super-nav .download-link:hover:after {
+        left: 120%;
+        transition: all 0.75s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .super-nav .burger-container {
+        background: #081519;
+        display: none;
+        height: 100%;
+        padding-left: 1rem;
+        position: relative;
+        z-index: 1;
+    }
+    @media (max-width: 1199px) {
+        .super-nav .burger-container {
+            display: flex;
+        }
+    }
+    .super-nav .burger-container .burger-icon {
+        background: #081519;
+        cursor: pointer;
+        font-size: 10px;
+        height: 3.2em;
+        position: relative;
+        top: 50%;
+        -webkit-transform: translateY(-50%);
+        transform: translateY(-50%);
+        width: 3.2em;
+    }
+    .super-nav .burger-container .burger-icon-wing {
+        background-color: #fff;
+        height: 0.2em;
+        position: absolute;
+        transition: -webkit-transform 0.1s linear;
+        transition: transform 0.1s linear;
+        transition:
+            transform 0.1s linear,
+            -webkit-transform 0.1s linear;
+        width: 1.1em;
+    }
+    .super-nav .burger-container .burger-icon-wing--m {
+        left: 0.5em;
+        margin-top: -0.1em;
+        top: 50%;
+        -webkit-transform-origin: 1.1em 0.1em;
+        transform-origin: 1.1em 0.1em;
+        width: 2.2em;
+    }
+    .super-nav .burger-container .burger-icon-wing--tl {
+        left: 0.5em;
+        top: 0.8em;
+        -webkit-transform-origin: 0.4em 0.1em;
+        transform-origin: 0.4em 0.1em;
+    }
+    .super-nav .burger-container .burger-icon-wing--tr {
+        right: 0.5em;
+        top: 0.8em;
+        -webkit-transform-origin: 0.7em 0.1em;
+        transform-origin: 0.7em 0.1em;
+    }
+    .super-nav .burger-container .burger-icon-wing--br {
+        bottom: 0.8em;
+        right: 0.5em;
+        -webkit-transform-origin: 0.7em 0.1em;
+        transform-origin: 0.7em 0.1em;
+    }
+    .super-nav .burger-container .burger-icon-wing--bl {
+        bottom: 0.8em;
+        left: 0.5em;
+        -webkit-transform-origin: 0.4em 0.1em;
+        transform-origin: 0.4em 0.1em;
+    }
+    .super-nav .burger-container .burger-icon.active .burger-icon-wing--m {
+        -webkit-transform: scaleX(0);
+        transform: scaleX(0);
+    }
+    .super-nav .burger-container .burger-icon.active .burger-icon-wing--tl {
+        -webkit-transform: rotate(45deg) translate(0.3em);
+        transform: rotate(45deg) translate(0.3em);
+    }
+    .super-nav .burger-container .burger-icon.active .burger-icon-wing--tr {
+        -webkit-transform: rotate(-45deg) translate(-0.3em);
+        transform: rotate(-45deg) translate(-0.3em);
+    }
+    .super-nav .burger-container .burger-icon.active .burger-icon-wing--br {
+        -webkit-transform: rotate(45deg) translate(-0.3em);
+        transform: rotate(45deg) translate(-0.3em);
+    }
+    .super-nav .burger-container .burger-icon.active .burger-icon-wing--bl {
+        -webkit-transform: rotate(-45deg) translate(0.3em);
+        transform: rotate(-45deg) translate(0.3em);
+    }
+    .fade-in {
+        -webkit-animation: fade-in;
+        animation: fade-in;
+        -webkit-animation-duration: 0.1s;
+        animation-duration: 0.1s;
+    }
+    @-webkit-keyframes fade-in {
+        0% {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    @keyframes fade-in {
+        0% {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+</style>
+
+<script>
+    // Comportamiento del menú basado en la referencia original (SMITE/Paladins).
+    const $ = <T extends Element = HTMLElement>(
+        sel: string,
+        root: ParentNode = document,
+    ) => root.querySelector<T>(sel);
+    const $$ = (sel: string, root: ParentNode = document) =>
+        Array.from(root.querySelectorAll<HTMLElement>(sel));
+    const nav = $(".super-nav")!;
+
+    const burger = $(".burger-icon", nav)!;
+    const menu = $(".links-container", nav)!;
+    const freeze = $(".page-freeze", nav)!;
+
+    const closeAll = () => {
+        [burger, menu, freeze].forEach((el) => el.classList.remove("active"));
+        $$(
+            ".dropdown, .setting, .account-list-mobile, .games-list, .languages-list, .account-list, .list",
+            nav,
+        ).forEach((el) => el.classList.remove("active"));
+    };
+
+    $(".burger-container", nav)?.addEventListener("click", () => {
+        const open = !burger.classList.contains("active");
+        closeAll();
+        [burger, menu, freeze].forEach((el) =>
+            el.classList.toggle("active", open),
+        );
+    });
+    freeze.addEventListener("click", closeAll);
+    nav.addEventListener("click", (event) => event.stopPropagation());
+    window.addEventListener("click", closeAll);
+
+    // "More" (móvil): abre/cierra el submenú
+    const more = $(".links-container__group__more", nav)!;
+    const dropdown = $(".dropdown", more)!;
+    more.addEventListener("click", (e) => {
+        const target = e.target as HTMLElement;
+        if (target.closest(".back")) dropdown.classList.remove("active");
+        else if (!target.closest("a")) dropdown.classList.add("active");
+    });
+
+    // Ajustes: juegos, idioma y cuenta (escritorio y móvil)
+    $$(".settings-container .setting", nav).forEach((setting) => {
+        setting.addEventListener("click", (e) => {
+            const target = e.target as HTMLElement;
+            if (
+                target.closest(
+                    ".games-list, .languages-list, .account-list, .account-list-mobile",
+                )
+            )
+                return;
+
+            const open = !setting.classList.contains("active");
+            closeAll();
+            if (!open) return;
+
+            setting.classList.add("active");
+            const name = setting.classList.contains("games")
+                ? "games"
+                : setting.classList.contains("language")
+                  ? "language"
+                  : "account";
+            const selector =
+                name === "games"
+                    ? ".games-list"
+                    : name === "language"
+                      ? ".languages-list"
+                      : ".account-list";
+            setting.querySelector(selector)?.classList.add("active");
+            if (name === "account")
+                setting
+                    .querySelector(".account-list-mobile")
+                    ?.classList.add("active");
+        });
+    });
+
+    // Panel de cuenta (móvil): Language / Games / Back
+    $$("[data-open]", nav).forEach((btn) =>
+        btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            $(`[data-list="${btn.dataset.open}"]`, nav)?.classList.add(
+                "active",
+            );
+        }),
+    );
+    $$(".list .back", nav).forEach((btn) =>
+        btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            btn.closest(".list")?.classList.remove("active");
+        }),
+    );
+
+    // Marca el enlace activo según la ruta actual
+    const currentPath = window.location.pathname.replace(/\/$/, "") || "/";
+    $$(".links-container__group > a", nav).forEach((link) => {
+        const path = new URL(link.href).pathname.replace(/\/$/, "") || "/";
+        if (path !== "/" && currentPath.startsWith(path))
+            link.classList.add("active");
+    });
+</script>

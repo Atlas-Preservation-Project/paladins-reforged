@@ -1,0 +1,446 @@
+---
+import allChampions from "../data/champions.json";
+import '../styles/section-base.css';
+// Champions and their order on the original homepage (2020 snapshot).
+const featuredNames = [
+  "Skye",
+  "Fernando",
+  "Moji",
+  "Viktor",
+  "Corvus",
+  "Jenos",
+  "Imani",
+  "Terminus",
+  "Maeve",
+  "Talus",
+  "Dredge",
+  "Androxus",
+  "Io",
+  "Ash",
+  "Grover",
+  "Lex",
+  "Atlas",
+  "Inara",
+  "Khan",
+  "Buck",
+  "Kinessa",
+  "Tiberius",
+  "Vivian",
+  "Torvald",
+  "Zhin",
+  "Koga",
+  "Barik",
+  "Vora",
+  "Cassie",
+  "Ying",
+  "Makoa",
+  "Furia",
+  "Grohk",
+  "Drogoz",
+  "Ruckus",
+  "Strix",
+  "Willo",
+  "Pip",
+  "Evie",
+  "Lian",
+  "Seris",
+  "Tyra",
+  "Raum",
+];
+const byName = new Map(
+  allChampions.map((champion) => [champion.name, champion]),
+);
+const champions = featuredNames
+  .map((name) => byName.get(name))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+const imageFor = (slug: string) => {
+  const base = `public/assets/home/champions/${slug}`;
+
+  return `/assets/home/champions/${slug}.png`;
+};
+
+const roleIcon: Record<string, string> = {
+  "Paladins Flanker": "icon-Flankerer",
+  "Paladins Front Line": "icon-front-line",
+  "Paladins Damage": "icon-damage",
+  "Paladins Support": "icon-support",
+};
+---
+
+<section class="champions-section home-champions">
+  <h1 class="ornate">
+    <i class="icon-champions"></i>Champions
+  </h1>
+  <div class="champions-section__container">
+    <div>
+      <div class="swiper-container swiper-container-horizontal">
+        <div class="swiper-wrapper">
+          {champions.map((champion) => (
+            <div class="swiper-slide">
+              <div class={`champion ${champion.name}`}>
+                <a
+                  class="active-link"
+                  href={`/champions/${champion.slug}/`}
+                  aria-label={champion.name}
+                ></a>
+                <div class="champion__image">
+                  <img src={imageFor(champion.slug)} alt={champion.name} />
+                </div>
+                <div class="about">
+                  <div class="role">
+                    <i
+                      class={`role-icon ${roleIcon[champion.role] ?? "icon-damage"}`}
+                    ></i>
+                  </div>
+                  <div class="champion__name">{champion.name}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .champions-section__container {
+    margin: 14rem 0;
+    overflow: visible;
+  }
+  @media (max-width: 599px) {
+    .champions-section__container {
+      margin: 5rem 0;
+    }
+  }
+  .home-champions {
+    background: #081519;
+    display: flex;
+    flex-direction: column;
+    height: 106rem;
+    margin: 0 auto;
+    overflow: hidden;
+    padding-top: 10rem;
+  }
+  @media (max-width: 599px) {
+    .home-champions {
+      height: 78rem;
+    }
+  }
+  .home-champions a {
+    pointer-events: none;
+  }
+  .home-champions .champion {
+    background: #081519;
+    overflow: hidden;
+    border: 1px solid #21f3e9;
+    cursor: pointer;
+    height: 50rem;
+    opacity: 0.4;
+    -webkit-transition: all 0.2s ease-in-out;
+    transition: all 0.2s ease-in-out;
+  }
+  @media (max-width: 599px) {
+    .home-champions .champion {
+      height: 40rem;
+    }
+  }
+  .home-champions .champion .active-link {
+    display: none;
+    height: 100%;
+    position: absolute;
+    width: 100%;
+  }
+  .home-champions .champion .about {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    top: -1rem;
+  }
+  @media (max-width: 599px) {
+    .home-champions .champion .about {
+      top: 2rem;
+    }
+  }
+  .home-champions .champion .about .role {
+    border-right: 1px solid hsla(0, 0%, 100%, 0.35);
+    font-size: 3.5rem;
+    padding-right: 2rem;
+  }
+  .home-champions .champion .about .champion__name {
+    font-size: 2rem;
+    padding-left: 2rem;
+    letter-spacing: 2px;
+  }
+  .home-champions .champion.Barik .champion__image {
+    height: 40rem;
+    top: 15rem;
+  }
+  @media (max-width: 599px) {
+    .home-champions .champion.Barik .champion__image {
+      top: 1rem;
+    }
+  }
+  .home-champions .champion.Barik .about {
+    top: 24rem;
+  }
+  @media (max-width: 599px) {
+    .home-champions .champion.Barik .about {
+      top: 2rem;
+    }
+  }
+  .home-champions .champion.Atlas .champion__image img {
+    right: 14rem;
+    position: relative;
+  }
+  .home-champions .champion.Dredge .champion__image img {
+    right: 10rem;
+    position: relative;
+  }
+  .home-champions .champion__name {
+    display: none;
+  }
+  .home-champions .champion__image {
+    display: flex;
+    height: 65rem;
+    justify-content: center;
+    position: relative;
+    top: 0;
+    -webkit-transition: top 0.2s ease;
+    transition: top 0.2s ease;
+    width: auto;
+    z-index: -1;
+  }
+  @media (max-width: 599px) {
+    .home-champions .champion__image {
+      height: 40rem;
+      top: 5rem;
+    }
+  }
+  .home-champions .champion__image img {
+    height: 100%;
+    width: auto;
+    max-width: none;
+  }
+  .home-champions .swiper-container {
+    overflow: visible;
+    margin-left: -1.2rem;
+  }
+  .home-champions .swiper-slide {
+    width: 30.6rem !important;
+    margin: 0 1.2rem;
+  }
+  @media (max-width: 1199px) {
+    .home-champions .swiper-slide {
+      width: 320px !important;
+    }
+  }
+  .home-champions .swiper-slide-active,
+  .home-champions .swiper-slide-duplicate-active {
+    box-shadow: 0 0 60px 1px rgba(0, 0, 0, 0.75);
+    margin-right: 0 !important;
+    margin-top: -5rem !important;
+    z-index: 111;
+    position: relative;
+  }
+  @media (max-width: 1199px) {
+    .home-champions .swiper-slide-active,
+    .home-champions .swiper-slide-duplicate-active {
+      width: 320px !important;
+    }
+  }
+  @media (max-width: 599px) {
+    .home-champions .swiper-slide-active,
+    .home-champions .swiper-slide-duplicate-active {
+      margin-top: 0 !important;
+    }
+  }
+  .home-champions .swiper-slide-active a,
+  .home-champions .swiper-slide-duplicate-active a {
+    pointer-events: auto;
+  }
+  .home-champions .swiper-slide-active .champion,
+  .home-champions .swiper-slide-duplicate-active .champion {
+    background: #0e343c;
+    height: 60rem;
+    opacity: 1;
+    overflow: initial;
+    pointer-events: none;
+  }
+  .home-champions .swiper-slide-active .champion .active-link,
+  .home-champions .swiper-slide-duplicate-active .champion .active-link {
+    display: block;
+  }
+  @media (max-width: 599px) {
+    .home-champions .swiper-slide-active .champion,
+    .home-champions .swiper-slide-duplicate-active .champion {
+      height: 40rem;
+    }
+  }
+  .home-champions .swiper-slide-active .champion__image,
+  .home-champions .swiper-slide-duplicate-active .champion__image {
+    top: -5rem;
+    z-index: 999;
+  }
+  @media (max-width: 599px) {
+    .home-champions .swiper-slide-active .champion__image,
+    .home-champions .swiper-slide-duplicate-active .champion__image {
+      top: 0.75rem;
+    }
+  }
+  .home-champions .swiper-slide-active .champion__name,
+  .home-champions .swiper-slide-duplicate-active .champion__name {
+    display: block;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .home-champions .swiper-slide-prev {
+    margin-right: 0 !important;
+  }
+  .home-champions .swiper-slide-next,
+  .home-champions .swiper-slide-prev {
+    cursor: pointer;
+    position: relative;
+  }
+  .home-champions .swiper-slide-next:before,
+  .home-champions .swiper-slide-prev:before {
+    background: -webkit-gradient(
+      linear,
+      left top,
+      right top,
+      from(#000),
+      to(transparent)
+    );
+    background: linear-gradient(90deg, #000 0, transparent);
+    content: "";
+    display: block;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 25%;
+  }
+  .home-champions .swiper-slide-prev:before {
+    background: -webkit-gradient(
+      linear,
+      left top,
+      right top,
+      from(transparent),
+      to(#000)
+    );
+    background: linear-gradient(90deg, transparent 0, #000);
+    left: auto;
+    right: 0;
+  }
+  .home-champions .swiper-button-next,
+  .home-champions .swiper-button-prev {
+    display: none;
+    top: 45rem;
+  }
+  .home-champions .swiper-button-next:before,
+  .home-champions .swiper-button-prev:before {
+    content: "...";
+    position: relative;
+    display: block;
+    font-size: 50px;
+    right: -20px;
+  }
+  .home-champions .swiper-button-prev {
+    background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNyA0NCI+PHBhdGggZD0iTTAsMjJMMjIsMGwyLjEsMi4xTDQuMiwyMmwxOS45LDE5LjlMMjIsNDRMMCwyMkwwLDIyTDAsMjJ6IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+PC9zdmc+);
+  }
+  .home-champions .swiper-button-prev:before {
+    right: -2rem;
+  }
+  .home-champions .swiper-button-next {
+    background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNyA0NCI+PHBhdGggZD0iTTI3LDIyTDI3LDIyTDUsNDRsLTIuMS0yLjFMMjIuOCwyMkwyLjksMi4xTDUsMEwyNywyMkwyNywyMnoiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC42NSkiLz48L3N2Zz4=);
+  }
+  .home-champions .swiper-button-next:before {
+    right: 4rem;
+  }
+  /* Swiper ≥8 usa .swiper; sin flechas de texto sobre los botones del tema anterior */
+  .home-champions .swiper {
+    overflow: visible;
+    margin-left: -1.2rem;
+  }
+</style>
+
+<!-- <script>
+  const container = document.querySelector<HTMLElement>(
+    ".home-champions .swiper-container",
+  );
+  const wrapper = container?.querySelector<HTMLElement>(".swiper-wrapper");
+  const slides = Array.from(wrapper?.children ?? []) as HTMLElement[];
+  const pagination =
+    container?.querySelector<HTMLElement>(".swiper-pagination");
+  const prev = container?.querySelector<HTMLElement>(".swiper-button-prev");
+  const next = container?.querySelector<HTMLElement>(".swiper-button-next");
+  let index = 0;
+
+  function visible() {
+    const w = container?.clientWidth ?? 0;
+    const slide = slides[0];
+    const sw = slide?.getBoundingClientRect().width ?? 300;
+    return Math.max(1, Math.round(w / sw));
+  }
+  function activeSlideWidth() {
+    const active = slides[index];
+    return (
+      active?.getBoundingClientRect().width ??
+      slides[0]?.getBoundingClientRect().width ??
+      300
+    );
+  }
+  function render() {
+    if (!wrapper || !container) return;
+    const offset = slides
+      .slice(0, index)
+      .reduce((sum, s) => sum + s.getBoundingClientRect().width, 0);
+    wrapper.style.transform = `translate3d(${-offset}px,0,0)`;
+    slides.forEach((s, i) =>
+      s.classList.toggle("swiper-slide-active", i === index),
+    );
+    pagination
+      ?.querySelectorAll(".swiper-pagination-bullet")
+      .forEach((b, i) =>
+        b.classList.toggle("swiper-pagination-bullet-active", i === index),
+      );
+    if (prev) prev.style.opacity = index === 0 ? ".5" : "1";
+    if (next)
+      next.style.opacity = index >= slides.length - visible() ? ".5" : "1";
+    void activeSlideWidth;
+  }
+  function go(i: number) {
+    index = Math.max(0, Math.min(i, slides.length - visible()));
+    render();
+  }
+  if (pagination) {
+    slides.forEach((_, i) => {
+      if (i > slides.length - visible()) return;
+      const bullet = document.createElement("span");
+      bullet.className = "swiper-pagination-bullet";
+      bullet.addEventListener("click", () => go(i));
+      pagination.appendChild(bullet);
+    });
+  }
+  prev?.addEventListener("click", () => go(index - 1));
+  next?.addEventListener("click", () => go(index + 1));
+  window.addEventListener("resize", render);
+  render();
+</script> -->
+<script>
+  import Swiper from 'swiper';
+  import 'swiper/css';
+
+  // Config deducida del CSS/markup original (slides de ancho fijo, activo centrado, en bucle).
+  document.querySelectorAll<HTMLElement>('[data-champions-swiper]').forEach((el) => {
+    new Swiper(el, {
+      loop: true,
+      centeredSlides: true,
+      slidesPerView: 'auto',
+      slideToClickedSlide: true,
+      grabCursor: true,
+    });
+  });
+</script>

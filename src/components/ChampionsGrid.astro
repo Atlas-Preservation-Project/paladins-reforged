@@ -1,0 +1,397 @@
+---
+import champions from "../data/champions.json";
+
+interface Champion {
+  id: number;
+  name: string;
+  slug: string;
+  title: string;
+  role: string;
+  feRole: string;
+  image: string;
+  latest: string;
+}
+
+const typedChampions = champions as Champion[];
+
+const filters = [
+  { key: "all", label: "All", icon: "", modifier: "all" },
+  { key: "Damage", label: "Damage", icon: "icon-damage", modifier: "damage" },
+  {
+    key: "Front Line",
+    label: "Front Line",
+    icon: "icon-front-line",
+    modifier: "frontline",
+  },
+  {
+    key: "Flanker",
+    label: "Flanker",
+    icon: "icon-Flankerer",
+    modifier: "flanker",
+  },
+  {
+    key: "Support",
+    label: "Support",
+    icon: "icon-support",
+    modifier: "support",
+  },
+];
+
+function roleKey(role: string): string {
+  return role.replace(/^Paladins\s+/, "");
+}
+
+function championHref(champion: Champion): string {
+  return `/champions/${champion.slug}/`;
+}
+---
+
+<section class="champion-hub" id="champions" aria-labelledby="champions-title">
+  <div class="content--container">
+    <div
+      class="c-championHeader"
+      style="background-image: url('/assets/home/champions/omen-bkg.jpg');"
+    >
+      <div class="info">
+        <h1>Omen</h1>
+        <a class="button" href="/champions/omen/">
+          View Champion
+        </a>
+      </div>
+    </div>
+
+    <h1 class="ornate" id="champions-title">
+      <i class="icon-champions" aria-hidden="true"></i>Champions
+    </h1>
+
+    <div class="filter" role="group" aria-label="Filter champions by role">
+      {filters.map((filter, index) => (
+        <button
+          class:list={["btn", filter.modifier, { active: index === 0 }]}
+          type="button"
+          data-filter={filter.key}
+          aria-pressed={index === 0 ? "true" : "false"}
+        >
+          {filter.icon && <i class={filter.icon} aria-hidden="true"></i>}
+          <p>{filter.label}</p>
+        </button>
+      ))}
+    </div>
+
+    <div class="champions-list" id="champions-list">
+      {typedChampions.map((champion) => (
+        <a
+          class="champion-card"
+          href={championHref(champion)}
+          data-role={roleKey(champion.feRole)}
+          data-name={champion.name.toLowerCase()}
+        >
+          <div class="champion-image-wrap">
+            <img
+              src={champion.image}
+              alt={champion.name}
+              width="220"
+              height="220"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="champion-image-overlay" aria-hidden="true"></div>
+          </div>
+          <div class="champion-info">
+            <h2 class="champion-name">{champion.name}</h2>
+            <p class="champion-title">{champion.title}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const list = document.getElementById("champions-list");
+  const cards = Array.from(
+    list?.querySelectorAll<HTMLElement>(".champion-card") ?? [],
+  );
+  const filterButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(".filter .btn"),
+  );
+  const searchInput = document.getElementById(
+    "champion-search",
+  ) as HTMLInputElement | null;
+  const visibleCount = document.getElementById("visible-count");
+  const noResults = document.getElementById("no-results");
+
+  let activeFilter = "all";
+
+  const applyFilters = () => {
+    const query = (searchInput?.value ?? "").trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const roleMatches =
+        activeFilter === "all" || card.dataset.role === activeFilter;
+      const nameMatches = !query || (card.dataset.name ?? "").includes(query);
+      const show = roleMatches && nameMatches;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+
+    if (visibleCount) visibleCount.textContent = String(visible);
+    if (noResults) noResults.hidden = visible !== 0;
+  };
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter ?? "all";
+      filterButtons.forEach((btn) => {
+        const isActive = btn === button;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+      applyFilters();
+    });
+  });
+
+  searchInput?.addEventListener("input", applyFilters);
+</script>
+
+<style>
+  .champion-hub {
+    position: relative;
+    min-height: 100vh;
+    padding-top: 5rem;
+    background: #0e343c;
+    overflow: hidden;
+    text-align: center;
+  }
+  .content--container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    margin-inline: auto;
+  }
+
+  /* Featured champion banner (.c-championHeader del sitio original) */
+  .c-championHeader {
+    position: relative;
+    height: 29.2578125vw;
+    min-height: 50rem;
+    padding-bottom: 10rem;
+    background-repeat: no-repeat;
+    background-position: 50%;
+    background-size: cover;
+    overflow: hidden;
+  }
+  .c-championHeader .info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    margin: 0 auto;
+  }
+  .c-championHeader .info h1 {
+    font-family: "Montserrat", sans-serif;
+    font-size: 7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #fff;
+    padding: 3rem;
+    text-shadow: 0 0 10px #000;
+    z-index: 9;
+  }
+  .c-championHeader .info .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #0e343c;
+    border: 0.2rem solid #00ffe4;
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 1.4rem 3rem;
+    transition: filter 0.25s ease-in-out;
+    z-index: 9;
+  }
+  .c-championHeader .info .button:hover {
+    filter: brightness(1.2);
+  }
+
+  /* Titulo ornate con el logo/icono de Champions (h1.ornate global) */
+  .ornate {
+    margin: 10rem auto 5rem;
+  }
+
+  /* Barra de filtros del sitio original */
+  .filter {
+    display: flex;
+    justify-content: space-around;
+    width: 90rem;
+    max-width: 100%;
+    margin: 0 auto 8rem;
+  }
+  .filter .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 17rem;
+    height: 5rem;
+    background: #0f242d;
+    border: 1px solid transparent;
+    color: #fff;
+    font-family: "Open Sans", sans-serif;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+  }
+  .filter .btn i {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+  .filter .btn p {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 600;
+    margin: 0.8rem;
+  }
+  .filter .btn:hover,
+  .filter .btn.active {
+    border-color: #fff;
+  }
+
+  /* Grid de campeones */
+  .champions-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 2rem;
+    justify-items: center;
+    width: min(100% - 3rem, 120rem);
+    max-width: 120rem;
+    margin: 0 auto;
+    padding-bottom: 10rem;
+  }
+  .champion-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 19rem;
+    background: linear-gradient(180deg, #122a34 0%, #0d1f27 100%);
+    border: 1px solid rgba(84, 122, 140, 0.4);
+    overflow: hidden;
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .champion-card[hidden] {
+    display: none;
+  }
+  .champion-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(103, 255, 255, 0.55);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4);
+  }
+
+  .champion-image-wrap {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: radial-gradient(
+      circle at 50% 40%,
+      rgba(27, 177, 176, 0.12),
+      rgba(5, 15, 19, 0.6) 70%
+    );
+    overflow: hidden;
+  }
+  .champion-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85) brightness(0.9);
+    transition:
+      transform 0.4s ease,
+      filter 0.3s ease;
+  }
+  .champion-card:hover .champion-image-wrap img {
+    transform: scale(1.05);
+    filter: saturate(1.05) brightness(1);
+  }
+  .champion-image-overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .champion-info {
+    padding: 1rem 1.1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1;
+  }
+  .champion-name {
+    font-family: "Oswald", "Montserrat", sans-serif;
+    font-size: 2rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: #f2f8fa;
+    letter-spacing: 0.02em;
+  }
+  .champion-title {
+    font-size: 1.2rem;
+    line-height: 1.55;
+    color: #9bb3bd;
+    margin: 0;
+  }
+
+  .no-results {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: #9bb3bd;
+    font-size: 1rem;
+  }
+  .no-results[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 1199px) {
+    .filter {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .c-championHeader {
+      height: 34rem;
+      min-height: 34rem;
+      padding-bottom: 4rem;
+    }
+    .c-championHeader .info h1 {
+      font-size: 4.8rem;
+      padding: 1.5rem;
+    }
+    .ornate {
+      margin: 6rem auto 4rem;
+    }
+    .filter .btn {
+      width: 14rem;
+    }
+    .champions-list {
+      grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+      gap: 1.2rem;
+    }
+    .champion-info {
+      padding: 0.8rem;
+    }
+    .champion-name {
+      font-size: 1.25rem;
+    }
+  }
+</style>

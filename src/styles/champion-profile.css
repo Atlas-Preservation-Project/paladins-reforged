@@ -1,0 +1,1027 @@
+/* Estilos del perfil de campeon, adaptados del sitio original (2018 - 2024/cassie). */
+
+.page-champions-profile {
+  padding-top: 5rem
+}
+
+.page-champions-profile .legendary-talent {
+  background: #0e222b;
+  display: flex;
+  margin-bottom: 2rem;
+  min-width: 28rem;
+  padding: 2rem;
+  width: 45%
+}
+
+@media(max-width:1199px) {
+  .page-champions-profile .legendary-talent {
+    width: 90%
+  }
+}
+
+.page-champions-profile .coin img {
+  max-width: 13rem
+}
+
+.page-champions-profile .card-info {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0 0 1rem
+}
+
+.page-champions-profile h3 {
+  font-size: 2rem;
+  padding-bottom: .7rem
+}
+
+@media(max-width:599px) {
+  .page-champions-profile h3 {
+    font-size: 1.6rem
+  }
+
+  .page-champions-profile p {
+    font-size: 1.2rem
+  }
+}
+
+.header-card {
+  background-color: #0e222b;
+  background-position: 100%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  height: 33.8541666667vw;
+  min-height: 40rem;
+  width: 100%
+}
+
+@media(max-width:599px) {
+  .header-card {
+    background-image: none !important
+  }
+}
+
+.header-card .info-wrapper {
+  align-items: flex-start;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: flex-start;
+  min-width: 76.3rem;
+  padding: 6.25vw 0 3.125vw 5.73vw;
+  width: 50%
+}
+
+@media(max-width:1199px) {
+  .header-card .info-wrapper {
+    min-width: 100%;
+    padding: 4rem 0 4rem 4rem
+  }
+}
+
+@media(max-width:599px) {
+  .header-card .info-wrapper {
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem
+  }
+}
+
+.header-card .info-wrapper .mobile-champion-icon {
+  background-color: #0c2f39;
+  background-position: 50%;
+  background-size: cover;
+  border: .5rem solid #fff;
+  border-radius: 30rem;
+  display: none;
+  height: 13rem;
+  width: 13rem
+}
+
+@media(max-width:599px) {
+  .header-card .info-wrapper .mobile-champion-icon {
+    display: block
+  }
+}
+
+.header-card .info-wrapper h1 {
+  color: #fff;
+  font-size: 9.4rem;
+  line-height: 7rem
+}
+
+@media(max-width:1199px) {
+  .header-card .info-wrapper h1 {
+    font-size: 6.2rem;
+    line-height: 5rem
+  }
+}
+
+@media(max-width:599px) {
+  .header-card .info-wrapper h1 {
+    font-size: 4rem;
+    line-height: 6rem
+  }
+}
+
+.header-card .info-wrapper h4 {
+  font-size: 4.8rem;
+  font-weight: 100;
+  line-height: 1;
+  margin: 3.5rem 0 2.5rem
+}
+
+@media(max-width:1199px) {
+  .header-card .info-wrapper h4 {
+    font-size: 3.1rem;
+    line-height: 2.5rem;
+    margin: 2rem 0
+  }
+}
+
+@media(max-width:599px) {
+  .header-card .info-wrapper h4 {
+    font-size: 2rem;
+    line-height: 2rem;
+    margin: 0
+  }
+}
+
+.header-card .info-wrapper .role {
+  align-content: center;
+  display: flex;
+  justify-content: center
+}
+
+@media(max-width:599px) {
+  .header-card .info-wrapper .role {
+    align-items: center;
+    flex-direction: column
+  }
+}
+
+.header-card .info-wrapper .role i {
+  color: #547a8c;
+  display: block;
+  font-size: 4rem;
+  height: 4rem;
+  margin-right: 1rem;
+  text-align: center;
+  width: 4rem
+}
+
+@media(max-width:1199px) {
+  .header-card .info-wrapper .role i {
+    font-size: 2.5rem;
+    height: 2.5rem;
+    width: 2.5rem
+  }
+}
+
+@media(max-width:599px) {
+  .header-card .info-wrapper .role i {
+    margin-right: 0;
+    order: 2
+  }
+}
+
+.header-card .info-wrapper .role p {
+  color: #547a8c;
+  font-family: Montserrat, sans-serif;
+  font-size: 3.2rem;
+  font-weight: 600;
+  line-height: 4rem;
+  margin: 0;
+  text-transform: uppercase
+}
+
+@media(max-width:1199px) {
+  .header-card .info-wrapper .role p {
+    font-size: 2rem;
+    line-height: 2.6rem
+  }
+}
+
+@media(max-width:599px) {
+  .header-card .info-wrapper .role p {
+    font-size: 1.4rem
+  }
+
+  .header-card .info-wrapper .role {
+    margin-top: 1rem
+  }
+}
+
+.header-card .optional-wrapper {
+  display: flex;
+  margin-top: auto
+}
+
+@media(max-width:1199px) {
+  .header-card .optional-wrapper {
+    flex-direction: column
+  }
+}
+
+.header-card .optional-wrapper .trailer-container {
+  margin-right: 6rem
+}
+
+@media(max-width:1199px) {
+  .header-card .optional-wrapper .trailer-container {
+    margin-bottom: 1rem;
+    margin-right: 0
+  }
+}
+
+.header-card .optional-wrapper .lore-container,
+.header-card .optional-wrapper .trailer-container {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  justify-content: flex-start
+}
+
+.header-card .optional-wrapper .lore-container i,
+.header-card .optional-wrapper .trailer-container i {
+  align-items: center;
+  border: .2rem solid #547a8c;
+  border-radius: 25rem;
+  color: #547a8c;
+  display: flex;
+  font-size: 4.5rem;
+  height: 7.4rem;
+  justify-content: center;
+  margin-right: 2rem;
+  text-align: center;
+  width: 7.4rem
+}
+
+.header-card .optional-wrapper .lore-container i:before,
+.header-card .optional-wrapper .trailer-container i:before {
+  transform: translateX(.4rem)
+}
+
+@media(max-width:1199px) {
+
+  .header-card .optional-wrapper .lore-container i,
+  .header-card .optional-wrapper .trailer-container i {
+    height: 5rem;
+    width: 5rem
+  }
+}
+
+@media(max-width:599px) {
+
+  .header-card .optional-wrapper .lore-container i,
+  .header-card .optional-wrapper .trailer-container i {
+    height: 3rem;
+    margin-right: 1rem;
+    padding: 3rem;
+    width: 3rem
+  }
+}
+
+.header-card .optional-wrapper .lore-container p,
+.header-card .optional-wrapper .trailer-container p {
+  color: #547a8c;
+  font-family: Montserrat, sans-serif;
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 2.6rem;
+  margin: 0;
+  max-width: 25rem;
+  text-transform: uppercase
+}
+
+@media(max-width:1199px) {
+
+  .header-card .optional-wrapper .lore-container p,
+  .header-card .optional-wrapper .trailer-container p {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+    max-width: 18rem
+  }
+}
+
+@media(max-width:599px) {
+
+  .header-card .optional-wrapper .lore-container p,
+  .header-card .optional-wrapper .trailer-container p {
+    font-size: 1.4rem;
+    max-width: 100%
+  }
+}
+
+.header-card .optional-wrapper .lore-container:hover i,
+.header-card .optional-wrapper .trailer-container:hover i {
+  border-color: #fff;
+  color: #fff
+}
+
+.header-card .optional-wrapper .lore-container:hover p,
+.header-card .optional-wrapper .trailer-container:hover p {
+  color: #fff
+}
+
+.talents {
+  background: #081519;
+  padding: 4.5rem 0 10rem
+}
+
+@media(max-width:599px) {
+  .talents {
+    padding: 4.25rem 0
+  }
+}
+
+.talents h2 {
+  color: #fff;
+  font-family: Montserrat, sans-serif;
+  font-size: 4.2rem;
+  font-weight: 600;
+  letter-spacing: .02rem;
+  line-height: 5.4rem;
+  text-align: center;
+  text-transform: uppercase
+}
+
+@media(max-width:599px) {
+  .talents h2 {
+    font-size: 2rem
+  }
+}
+
+.talents .card-list-filter,
+.talents .card-rank-filter {
+  margin: 6rem auto 0;
+  max-width: 25.9rem;
+  position: relative;
+  width: 100%
+}
+
+@media(max-width:1199px) {
+
+  .talents .card-list-filter,
+  .talents .card-rank-filter {
+    max-width: 30rem
+  }
+}
+
+.talents .card-list-filter .active-filter,
+.talents .card-list-filter .active-rank-filter,
+.talents .card-rank-filter .active-filter,
+.talents .card-rank-filter .active-rank-filter {
+  background-color: #0e222b;
+  border: .1rem solid #547a8c;
+  color: #fff;
+  display: block;
+  font-size: 1.6rem;
+  height: 4.5rem;
+  line-height: 2.75;
+  padding: 0 2rem;
+  position: relative;
+  text-transform: capitalize
+}
+
+.talents .card-list-filter .active-filter:before,
+.talents .card-list-filter .active-rank-filter:before,
+.talents .card-rank-filter .active-filter:before,
+.talents .card-rank-filter .active-rank-filter:before {
+  border-color: transparent transparent #fff;
+  border-style: solid;
+  border-width: 0 9px 8px;
+  content: "";
+  height: 0;
+  position: absolute;
+  right: 1rem;
+  top: 1.1rem;
+  width: 0
+}
+
+.talents .card-list-filter .active-filter:after,
+.talents .card-list-filter .active-rank-filter:after,
+.talents .card-rank-filter .active-filter:after,
+.talents .card-rank-filter .active-rank-filter:after {
+  border-color: #fff transparent transparent;
+  border-style: solid;
+  border-width: 8px 9px 0;
+  bottom: 1.1rem;
+  content: "";
+  height: 0;
+  position: absolute;
+  right: 1rem;
+  width: 0
+}
+
+.talents .card-list-filter ul,
+.talents .card-rank-filter ul {
+  border-bottom: .1rem solid #547a8c;
+  border-left: .1rem solid #547a8c;
+  border-right: .1rem solid #547a8c;
+  cursor: pointer;
+  height: 0;
+  left: 0;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  top: 4.4rem;
+  width: 100%;
+  z-index: 11
+}
+
+.talents .card-list-filter li,
+.talents .card-rank-filter li {
+  background-color: #03212b;
+  border-left: .6rem solid transparent;
+  border-right: .6rem solid transparent;
+  border-top: .1rem solid #547a8c;
+  color: #bcbcbc;
+  font-size: 1.6rem;
+  height: 4.5rem;
+  line-height: 2.75;
+  padding: 0 2rem;
+  text-transform: capitalize
+}
+
+.talents .card-list-filter li:hover,
+.talents .card-rank-filter li:hover {
+  background-color: #081519;
+  border-left: .6rem solid #21f3e9;
+  color: #fff
+}
+
+.talents .card-list-filter li.active,
+.talents .card-rank-filter li.active {
+  background-color: #081519;
+  border-left: .6rem solid #21f3e9;
+  color: #fff;
+  pointer-events: none
+}
+
+.talents .card-list-filter:hover ul,
+.talents .card-rank-filter:hover ul {
+  height: auto
+}
+
+.talents .legendary-card-list {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  margin: 2rem auto 0;
+  max-width: 120rem;
+  position: relative
+}
+
+.constructed-card {
+  position: relative
+}
+
+.constructed-card.legendary {
+  display: block;
+  height: auto;
+  width: 24.1rem
+}
+
+.constructed-card.legendary img {
+  display: block;
+  height: 38.8rem;
+  position: relative;
+  width: 24.1rem
+}
+
+.constructed-card.legendary img:before {
+  background-image: url(/assets/champions/shared/default-legendary.png);
+  background-size: cover;
+  color: transparent;
+  content: "";
+  display: block;
+  font-size: 0;
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%
+}
+
+.constructed-card.legendary .title {
+  bottom: 18.8rem;
+  font-weight: 700;
+  overflow: hidden;
+  padding: 0 1.75rem 0 5rem;
+  text-overflow: ellipsis;
+  white-space: nowrap
+}
+
+.constructed-card.legendary .class,
+.constructed-card.legendary .title {
+  position: absolute;
+  text-align: center;
+  text-transform: uppercase;
+  width: 100%
+}
+
+.constructed-card.legendary .class {
+  bottom: 16.6rem;
+  font-size: 1rem;
+  font-weight: 100
+}
+
+.constructed-card.legendary p {
+  align-content: center;
+  align-items: center;
+  bottom: 5.5rem;
+  display: flex;
+  font-size: 1.3rem;
+  font-weight: 300;
+  height: 11rem;
+  justify-content: center;
+  margin: 0;
+  padding: 0 4.25rem;
+  position: absolute;
+  text-align: center;
+  width: 100%
+}
+
+.constructed-card.common,
+.constructed-card.epic,
+.constructed-card.rare {
+  display: block;
+  height: 47.9rem;
+  width: 31.4rem
+}
+
+.constructed-card.common .artwork,
+.constructed-card.epic .artwork,
+.constructed-card.rare .artwork {
+  height: 19.6rem;
+  left: 50%;
+  object-fit: cover;
+  object-position: top;
+  position: absolute;
+  top: 5.5rem;
+  transform: translateX(-50%);
+  width: 25.6rem;
+  z-index: 1
+}
+
+.constructed-card.common .artwork:before,
+.constructed-card.epic .artwork:before,
+.constructed-card.rare .artwork:before {
+  align-items: center;
+  background: rgba(0, 0, 0, .3);
+  color: rgba(208, 227, 232, .5);
+  content: "";
+  display: flex;
+  font-weight: 100;
+  height: 100%;
+  justify-content: center;
+  text-transform: uppercase;
+  width: 100%
+}
+
+.constructed-card.common .frame,
+.constructed-card.epic .frame,
+.constructed-card.rare .frame {
+  position: relative;
+  z-index: 2
+}
+
+.constructed-card.common .crystal,
+.constructed-card.epic .crystal,
+.constructed-card.rare .crystal {
+  display: none;
+  left: 50%;
+  position: absolute;
+  top: .6rem;
+  transform: translateX(-50%);
+  z-index: 3
+}
+
+.constructed-card.common .progress,
+.constructed-card.epic .progress,
+.constructed-card.rare .progress {
+  left: 50%;
+  position: absolute;
+  top: 276px;
+  transform: translate(-50%);
+  z-index: 1
+}
+
+.constructed-card.common .title,
+.constructed-card.epic .title,
+.constructed-card.rare .title {
+  font-size: 1.75rem;
+  left: 50%;
+  line-height: 1.4;
+  position: absolute;
+  text-align: center;
+  top: 24.8rem;
+  transform: translateX(-50%);
+  width: 26.7rem;
+  z-index: 3
+}
+
+.constructed-card.common .type,
+.constructed-card.epic .type,
+.constructed-card.rare .type {
+  font-size: 1.25rem;
+  left: 50%;
+  line-height: 2;
+  position: absolute;
+  text-align: center;
+  top: 27.5rem;
+  transform: translateX(-50%);
+  width: 26.7rem;
+  z-index: 3
+}
+
+.constructed-card.common .rank,
+.constructed-card.epic .rank,
+.constructed-card.rare .rank {
+  bottom: 2.3rem;
+  font-size: 2.5rem;
+  left: 2.6rem;
+  position: absolute;
+  text-align: center;
+  width: 3.5rem;
+  z-index: 3
+}
+
+.constructed-card.common p,
+.constructed-card.epic p,
+.constructed-card.rare p {
+  align-items: center;
+  color: #000;
+  display: flex;
+  height: 16.5rem;
+  justify-content: center;
+  left: 3.3rem;
+  line-height: 1.3;
+  padding: 0 1rem;
+  position: absolute;
+  text-align: center;
+  top: 28rem;
+  width: 24.8rem;
+  z-index: 3
+}
+
+.ability-viewer {
+  align-items: center;
+  background: #0e222b;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5.4rem 0 10.5rem
+}
+
+.ability-viewer h2 {
+  color: #fff;
+  font-size: 4rem;
+  text-align: center
+}
+
+.ability-viewer .viewer {
+  display: flex;
+  margin: 4rem 0
+}
+
+@media(max-width:1199px) {
+  .ability-viewer .viewer {
+    flex-direction: column
+  }
+}
+
+.ability-viewer .viewer .ab-controls {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 0
+}
+
+@media(max-width:1199px) {
+  .ability-viewer .viewer .ab-controls {
+    flex-direction: row;
+    margin-top: -.3rem;
+    order: 2
+  }
+}
+
+.ability-viewer .viewer .ab-controls li {
+  background-size: cover;
+  border: .5rem solid #547a8c;
+  cursor: pointer;
+  height: 7.4rem;
+  position: relative;
+  width: 7.4rem
+}
+
+@media(max-width:599px) {
+  .ability-viewer .viewer .ab-controls li {
+    height: 4.4rem;
+    width: 4.4rem
+  }
+}
+
+.ability-viewer .viewer .ab-controls li.active,
+.ability-viewer .viewer .ab-controls li:hover {
+  border-color: #fff
+}
+
+.ability-viewer .viewer .ab-controls li.active:after {
+  border-color: transparent transparent transparent #fff;
+  border-style: solid;
+  border-width: 12.5px 0 12.5px 14px;
+  content: "";
+  height: 0;
+  position: absolute;
+  right: -19px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0
+}
+
+.ability-viewer .viewer .ab-player iframe {
+  background: #000;
+  border: .1rem solid #547a8c;
+  height: 58.8rem;
+  width: 104.8rem
+}
+
+@media(max-width:1199px) {
+  .ability-viewer .viewer .ab-player iframe {
+    height: 46.09375vw;
+    width: 81.71875vw
+  }
+}
+
+.ability-viewer .ab-info {
+  font-family: Montserrat, sans-serif;
+  max-width: 76rem;
+  text-align: center;
+  width: 100%
+}
+
+.ability-viewer .ab-info .title {
+  color: #fff;
+  font-family: Oswald, sans-serif;
+  font-size: 2rem;
+  letter-spacing: .05rem;
+  text-transform: uppercase
+}
+
+.ability-viewer .ab-info hr {
+  background-image: url(/assets/champions/shared/icn-border-2.png);
+  border: 0;
+  height: 1.3rem;
+  margin: 2rem auto;
+  width: 31.6rem
+}
+
+.ability-viewer .ab-info .desc {
+  color: #fff;
+  font-family: Open Sans, sans-serif;
+  font-size: 1.6rem;
+  line-height: 2.8rem;
+  margin-top: 2rem
+}
+
+.card-list {
+  align-items: center;
+  background: radial-gradient(1664.54px at 100% 1.54%, #00394a 0, rgba(8, 21, 25, 0) 100%), #081519;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 7rem 0 12rem
+}
+
+.card-list h2 {
+  color: #fff;
+  font-size: 4rem;
+  text-align: center
+}
+
+@media(max-width:599px) {
+  .card-list h2 {
+    font-size: 3rem
+  }
+}
+
+.card-list .filter-wrapper {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  width: 100%
+}
+
+@media(max-width:599px) {
+  .card-list .filter-wrapper {
+    flex-direction: column
+  }
+}
+
+.card-list .card-list-filter,
+.card-list .card-rank-filter {
+  margin: 6rem 0;
+  max-width: 25.9rem;
+  position: relative;
+  width: 100%;
+  z-index: 11
+}
+
+@media(max-width:1199px) {
+
+  .card-list .card-list-filter,
+  .card-list .card-rank-filter {
+    max-width: 30rem
+  }
+}
+
+@media(max-width:599px) {
+
+  .card-list .card-list-filter,
+  .card-list .card-rank-filter {
+    margin: 1rem 0
+  }
+}
+
+.card-list .card-list-filter .active-filter,
+.card-list .card-list-filter .active-rank-filter,
+.card-list .card-rank-filter .active-filter,
+.card-list .card-rank-filter .active-rank-filter {
+  background-color: #0e222b;
+  border: .1rem solid #547a8c;
+  color: #fff;
+  cursor: pointer;
+  display: block;
+  font-size: 1.6rem;
+  height: 4.5rem;
+  line-height: 2.75;
+  padding: 0 2rem;
+  position: relative;
+  text-transform: capitalize;
+  z-index: 9999
+}
+
+.card-list .card-list-filter .active-filter:before,
+.card-list .card-list-filter .active-rank-filter:before,
+.card-list .card-rank-filter .active-filter:before,
+.card-list .card-rank-filter .active-rank-filter:before {
+  border-color: transparent transparent #fff;
+  border-style: solid;
+  border-width: 0 9px 8px;
+  content: "";
+  height: 0;
+  position: absolute;
+  right: 1rem;
+  top: 1.1rem;
+  width: 0
+}
+
+.card-list .card-list-filter .active-filter:after,
+.card-list .card-list-filter .active-rank-filter:after,
+.card-list .card-rank-filter .active-filter:after,
+.card-list .card-rank-filter .active-rank-filter:after {
+  border-color: #fff transparent transparent;
+  border-style: solid;
+  border-width: 8px 9px 0;
+  bottom: 1.1rem;
+  content: "";
+  height: 0;
+  position: absolute;
+  right: 1rem;
+  width: 0
+}
+
+.card-list .card-list-filter ul,
+.card-list .card-rank-filter ul {
+  border-bottom: .1rem solid #547a8c;
+  border-left: .1rem solid #547a8c;
+  border-right: .1rem solid #547a8c;
+  cursor: pointer;
+  height: 0;
+  left: 0;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  top: 4.4rem;
+  width: 100%;
+  z-index: 11
+}
+
+.card-list .card-list-filter li,
+.card-list .card-rank-filter li {
+  background-color: #03212b;
+  border-left: .6rem solid transparent;
+  border-right: .6rem solid transparent;
+  border-top: .1rem solid #547a8c;
+  color: #bcbcbc;
+  font-size: 1.6rem;
+  height: 4.5rem;
+  line-height: 2.75;
+  padding: 0 2rem;
+  text-transform: capitalize
+}
+
+.card-list .card-list-filter li:hover,
+.card-list .card-rank-filter li:hover {
+  background-color: #081519;
+  border-left: .6rem solid #21f3e9;
+  color: #fff
+}
+
+.card-list .card-list-filter li.active,
+.card-list .card-rank-filter li.active {
+  background-color: #081519;
+  border-left: .6rem solid #21f3e9;
+  color: #fff;
+  pointer-events: none
+}
+
+.card-list .card-list-filter:hover ul,
+.card-list .card-rank-filter:hover ul,
+.card-list .card-rank-filter.open ul {
+  height: auto
+}
+
+.card-list .card-list-filter {
+  margin-right: 3rem
+}
+
+@media(max-width:599px) {
+  .card-list .card-list-filter {
+    margin-right: 0
+  }
+}
+
+.card-list .cards-container {
+  align-items: center;
+  background-color: hsla(0, 0%, 100%, .05);
+  display: flex;
+  flex-wrap: wrap;
+  height: 40vw;
+  justify-content: center;
+  margin: 0 auto;
+  overflow-y: scroll;
+  padding-top: 3rem;
+  position: relative;
+  width: 72.3958333333vw
+}
+
+@media(max-width:1199px) {
+  .card-list .cards-container {
+    align-content: flex-start;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    height: 54rem;
+    justify-content: flex-start;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    padding-top: 0;
+    width: 80%
+  }
+}
+
+@media(max-width:599px) {
+  .card-list .cards-container {
+    width: 31rem
+  }
+}
+
+.card-list .cards-container .icon {
+  display: none
+}
+
+@media(max-width:599px) {
+  .card-list .cards-container .icon {
+    bottom: 1rem;
+    display: block;
+    left: 1rem;
+    position: absolute
+  }
+
+  .card-list .cards-container .icon:before {
+    content: "Swipe for more content ⟶"
+  }
+}
+
+.card-list .cards-container .constructed-card {
+  margin: 1.7rem 2.5rem
+}
+
+@media(max-width:1199px) {
+  .card-list .cards-container .constructed-card {
+    flex-shrink: 0
+  }
+}
+
+@media(max-width:599px) {
+  .card-list .cards-container .constructed-card {
+    margin: 0
+  }
+}

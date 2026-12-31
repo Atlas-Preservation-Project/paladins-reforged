@@ -1,0 +1,25 @@
+---
+const modes = [
+  { name: "Siege", slug: "siege", players: "5v5", desc: "Capture the objective then push the payload", image: "/assets/game-modes/siege.jpg" },
+  { name: "Team Deathmatch", slug: "team-deathmatch", players: "5v5", desc: "Eliminate enemy players", image: "/assets/game-modes/team-deathmatch.jpg" },
+  { name: "Onslaught", slug: "onslaught", players: "5v5", desc: "Slay your enemies and control the objective to win", image: "/assets/game-modes/onslaught.jpg" },
+];
+---
+<section class="game-modes">
+  <h1 class="ornate"><i class="icon-modes"></i>Game Modes</h1>
+  <div class="modes-container">
+    {modes.map((mode) => (
+      <div class={`mode-card ${mode.slug}`}>
+        <div class="overlay--black"></div>
+        <div class="mode-image" style={`background-image:url(${mode.image})`}></div>
+        <h1>{mode.name}</h1>
+        <h3>{mode.name}</h3>
+        <div class="mode-info">
+          <p>{mode.desc}</p>
+          <span><strong>Players: </strong>{mode.players}</span>
+          <a class="learn-more" href={`/game-modes/${mode.slug}/`}>Learn More</a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

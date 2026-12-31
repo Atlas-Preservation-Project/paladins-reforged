@@ -1,0 +1,489 @@
+---
+
+const linkCards = [
+  {
+    platform: "twitch",
+    image: "community-ying.png",
+    icon: "icon-twitch",
+    title: "Champion Ying Skin",
+    desc: "Link your Twitch Account to unlock",
+    href: "https://my.hirezstudios.com/",
+    size: "large",
+  },
+  {
+    platform: "facebook",
+    image: "community-janos.png",
+    icon: "icon-facebook",
+    title: "Jenos Resplendent Skin",
+    desc: "Link your Facebook Account to unlock",
+    href: "https://my.hirezstudios.com/",
+    size: "large",
+  },
+];
+const freeCards = [
+  {
+    platform: "twitter",
+    image: "community-viktor.png",
+    icon: "icon-twitter",
+    title: "Viktor Charcoal Skin",
+    desc: "Follow Paladins (@paladinsgame) on Twitter to unlock",
+    href: "/community/",
+  },
+  {
+    platform: "steam",
+    image: "community-barik.png",
+    icon: "icon-steam",
+    title: "Team Fortress 2 Barik Skin",
+    desc: "Play Paladins on Steam to unlock",
+    href: "https://store.steampowered.com/app/444090/",
+  },
+  {
+    platform: "facebook",
+    image: "community-weapon.png",
+    icon: "icon-facebook",
+    title: "Viktor Weapon Skin",
+    desc: "Sign in on Facebook to unlock",
+    href: "/community/",
+  },
+  {
+    platform: "youtube",
+    image: "community-mount.png",
+    icon: "icon-youtube",
+    title: "Onyx Stallion Mount",
+    desc: "Subscribe to Paladins on YouTube to unlock",
+    href: "/community/",
+  },
+];
+const consoleCards = [
+  {
+    platform: "xbox",
+    image: "community-xbox.png",
+    icon: "icon-xbox",
+    title: "X Androxus Skin",
+    desc: "Link your Xbox Live Account to your Hi-Rez Studios Account to unlock",
+    href: "https://my.hirezstudios.com/",
+  },
+  {
+    platform: "playstation",
+    image: "community-ps4.png",
+    icon: "icon-playstation",
+    title: "Stage 4 Androxus Skin",
+    desc: "Link your PSN Account to your Hi-Rez Studios Account to unlock",
+    href: "https://my.hirezstudios.com/",
+  },
+];
+---
+
+<section class="community">
+  <h1 class="ornate">
+    <i class="icon-community"></i>Community
+  </h1>
+  <h5>Link Your Hi-Rez Account:</h5>
+  <p>
+    Watch Paladins streams after you have linked your account for a chance to
+    receive FREE rewards!
+  </p>
+  <div class="link-container">
+    {linkCards.map((card) => (
+      <div class={`community-card ${card.size} ${card.platform}`}>
+        <a href={card.href} target="_blank" rel="noopener noreferrer">
+          <div class="card-image">
+            <img src={`/assets/community/${card.image}`} alt={card.platform} />
+          </div>
+          <div class="card-info">
+            <i class={card.icon}></i>
+            <div class="card-desc">
+              <i class={card.icon}></i>
+              <h6>{card.title}</h6>
+              <p>{card.desc}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    ))}
+  </div>
+  <h5>Join Our Community:</h5>
+  <p>To unlock FREE in game items for Paladins!</p>
+  <div class="free-container">
+    {freeCards.map((card) => (
+      <div class={`community-card small ${card.platform}`}>
+        <a href={card.href} target="_blank" rel="noopener noreferrer">
+          <div class="card-image">
+            <img src={`/assets/community/${card.image}`} alt={card.platform} />
+          </div>
+          <div class="card-info">
+            <i class={card.icon}></i>
+            <div class="card-desc">
+              <i class={card.icon}></i>
+              <h6>{card.title}</h6>
+              <p>{card.desc}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    ))}
+  </div>
+  <h5>Console Linking:</h5>
+  <p>
+    Link your Hi-Rez account with your PSN or Xbox Live account to receive an
+    exclusive Androxus skin!
+  </p>
+  <div class="console-container">
+    {consoleCards.map((card) => (
+      <div class={`community-card small ${card.platform}`}>
+        <a href={card.href} target="_blank" rel="noopener noreferrer">
+          <div class="card-image">
+            <img src={`/assets/community/${card.image}`} alt={card.platform} />
+          </div>
+          <div class="card-info">
+            <i class={card.icon}></i>
+            <div class="card-desc">
+              <i class={card.icon}></i>
+              <h6>{card.title}</h6>
+              <p>{card.desc}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style is:global>
+
+  @media (max-width: 1199px) {
+    .community .console-container, .community .free-container, .community .link-container {
+        justify-content: center;
+    }
+}
+  .community {
+    align-items: center;
+    background: #0e343c;
+    display: flex;
+    flex-direction: column;
+    font-family: Montserrat, sans-serif;
+  }
+  @media (max-width: 599px) {
+    .community {
+      padding: 4rem 2rem 0;
+    }
+  }
+  .community:before {
+    background: -webkit-gradient(linear, left top, left bottom, from(#081519), to(rgba(8, 21, 25, 0)));
+    background: linear-gradient(180deg, #081519 0, rgba(8, 21, 25, 0));
+    content: "";
+    display: block;
+    height: 10rem;
+    width: 100%;
+  }
+  @media (max-width: 599px) {
+    .community:before {
+      display: none;
+    }
+  }
+  .community h1 {
+    color: #fff;
+    font-family: Montserrat, sans-serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    letter-spacing: 0.2rem;
+    margin: 5rem;
+  }
+  @media (max-width: 599px) {
+    .community h1 {
+      margin-bottom: 4rem;
+    }
+  }
+  .community h5 {
+    border: none;
+    color: #95a7bd;
+    font-family: Oswald, sans-serif;
+    font-size: 2.4rem;
+    font-weight: 100;
+    letter-spacing: 0.05rem;
+    line-height: 2;
+    margin: 2rem 0 0;
+    padding: 0;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  @media (max-width: 599px) {
+    .community h5 {
+      font-size: 2.2rem;
+      line-height: 1.25;
+    }
+  }
+  .community p {
+    color: #fff;
+    font-family:
+      Open Sans,
+      sans-serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 2.8rem;
+    margin: 0;
+    max-width: 58rem;
+    text-align: center;
+    width: 100%;
+  }
+  @media (max-width: 599px) {
+    .community p {
+      font-size: 1.4rem;
+      line-height: 2.25rem;
+    }
+  }
+  .community .console-container,
+  .community .free-container,
+  .community .link-container {
+        display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 10rem;
+    max-width: 117.8rem;
+    width: 100%;
+  }
+  @media (max-width: 1199px) {
+    .community .console-container,
+    .community .free-container,
+    .community .link-container {
+      justify-content: center;
+    }
+  }
+  .community .console-container .community-card,
+  .community .free-container .community-card,
+  .community .link-container .community-card {
+    margin-top: 10.5rem;
+  }
+  @media (max-width: 599px) {
+    .community .console-container .community-card,
+    .community .free-container .community-card,
+    .community .link-container .community-card {
+      margin-top: 2rem;
+    }
+  }
+  .community-card {
+    align-items: flex-end;
+    border: .1rem solid;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+  .community-card a {
+    width: 100%;
+  }
+  .community-card .card-image {
+    left: 50%;
+    position: absolute;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    -webkit-transition: opacity .2s ease-out;
+    transition: opacity .2s ease-out;
+    pointer-events: none;
+    z-index: 1;
+  }
+  @media (max-width: 599px) {
+    .community-card .card-image {
+      opacity: 0;
+      width: 100%;
+    }
+  }
+  .community-card .card-image img {
+    max-width: none;
+  }
+  .community-card .card-info {
+        align-items: center;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    -webkit-transition: height .2s ease-in-out, width .2s ease-in-out;
+    transition: height .2s ease-in-out, width .2s ease-in-out;
+    z-index: 2;
+  }
+  .community-card .card-info i {
+    color: #fff;
+    font-size: 4rem;
+  }
+  @media (max-width: 599px) {
+    .community-card .card-info i {
+      display: none;
+    }
+  }
+  .community-card .card-info .card-desc {
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+  @media (max-width: 599px) {
+    .community-card .card-info .card-desc {
+      opacity: 1;
+    }
+  }
+  .community-card .card-info .card-desc i {
+    color: #fff;
+    display: none;
+    font-size: 4rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+  @media (max-width: 599px) {
+    .community-card .card-info .card-desc i {
+      display: block;
+    }
+  }
+  .community-card .card-info .card-desc h6 {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.7;
+    margin: 0;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .community-card .card-info .card-desc p {
+    color: #fff;
+    font-size: 1.4rem;
+    margin: 0;
+    padding: 0 1rem;
+    width: 100%;
+  }
+  .community-card.small {
+    height: 18.6rem;
+    max-width: 58rem;
+    width: 100%;
+  }
+  .community-card.small .card-image {
+    bottom: -0.3rem;
+    padding-left: 7.8rem;
+  }
+  .community-card.small .card-info {
+    height: 18.4rem;
+    width: 7.8rem;
+  }
+  @media (max-width: 599px) {
+    .community-card.small .card-info {
+      width: 100%;
+    }
+  }
+  .community-card.large {
+    height: 37.8rem;
+    max-width: 58rem;
+    width: 100%;
+}
+  @media (max-width: 599px) {
+    .community-card.large {
+      height: 18.4rem;
+    }
+  }
+  .community-card.large .card-image {
+    bottom: 7.5rem;
+  }
+  .community-card.large .card-info {
+    height: 7.8rem;
+    width: 100%;
+  }
+  @media (max-width: 599px) {
+    .community-card.large .card-info {
+      height: 18.2rem;
+    }
+  }
+  
+  .community-card.twitch {
+    background: linear-gradient(45deg, #3b2464, #8d69d0);
+    border-color: #ad81ff;
+  }
+  .community-card.twitch .card-info {
+    background-color: #6441a4;
+  }
+  .community-card.facebook {
+    background: linear-gradient(45deg, #293f6d, #5277c5);
+    border-color: #6388d7;
+  }
+  .community-card.facebook .card-info {
+    background-color: #3b5998;
+  }
+  .community-card.twitter {
+    background: linear-gradient(45deg, #3372a2, #4fa2e0);
+    border-color: #a4d8ff;
+  }
+  .community-card.twitter .card-info {
+    background-color: #55acee;
+  }
+  .community-card.steam {
+    background: linear-gradient(45deg, #272727, #535353);
+    border-color: #878787;
+  }
+  .community-card.steam .card-info {
+    background-color: #565656;
+  }
+  .community-card.youtube {
+    background: linear-gradient(45deg, #841e15, #b01f1d);
+    border-color: #f8605f;
+  }
+  .community-card.youtube .card-info {
+    background-color: #cd201f;
+  }
+  .community-card.xbox {
+    background: linear-gradient(45deg, #0a4c0c, #1da020);
+    border-color: #55df69;
+  }
+  .community-card.xbox .card-info {
+    background-color: #107b13;
+  }
+  .community-card.playstation {
+    background: linear-gradient(45deg, #07285e, #0e4eb6);
+    border-color: #4781e0;
+  }
+  .community-card.playstation .card-info {
+    background-color: #003791;
+  }
+  .community-card:hover .card-image {
+    opacity: 0;
+  }
+  .community-card:hover .card-desc {
+    opacity: 1;
+    -webkit-transition: opacity 0.2s ease-out;
+    transition: opacity 0.2s ease-out;
+    -webkit-transition-delay: 0.2s;
+    transition-delay: 0.2s;
+  }
+  .community-card:hover.small .card-info {
+    width: 100%;
+  }
+  .community-card:hover.small .card-info i {
+    opacity: 0;
+    -webkit-transition: opacity 0.2s;
+    transition: opacity 0.2s;
+  }
+  @media (max-width: 599px) {
+    .community-card:hover.small .card-info i {
+      opacity: 1;
+    }
+  }
+  .community-card:hover.small .card-info .card-desc {
+    display: flex;
+  }
+  .community-card:hover.large .card-info {
+    height: 37.6rem;
+  }
+  @media (max-width: 599px) {
+    .community-card:hover.large .card-info {
+      height: 18.2rem;
+    }
+  }
+  .community-card:hover.large .card-info i {
+    opacity: 0;
+    -webkit-transition: opacity 0.2s;
+    transition: opacity 0.2s;
+  }
+  @media (max-width: 599px) {
+    .community-card:hover.large .card-info i {
+      opacity: 1;
+    }
+  }
+  .community-card:hover.large .card-info .card-desc {
+    display: flex;
+  }
+</style>
