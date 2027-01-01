@@ -1,58 +1,9 @@
 ---
 import allChampions from "../data/champions.json";
-import '../styles/section-base.css';
-// Champions and their order on the original homepage (2020 snapshot).
-const featuredNames = [
-  "Skye",
-  "Fernando",
-  "Moji",
-  "Viktor",
-  "Corvus",
-  "Jenos",
-  "Imani",
-  "Terminus",
-  "Maeve",
-  "Talus",
-  "Dredge",
-  "Androxus",
-  "Io",
-  "Ash",
-  "Grover",
-  "Lex",
-  "Atlas",
-  "Inara",
-  "Khan",
-  "Buck",
-  "Kinessa",
-  "Tiberius",
-  "Vivian",
-  "Torvald",
-  "Zhin",
-  "Koga",
-  "Barik",
-  "Vora",
-  "Cassie",
-  "Ying",
-  "Makoa",
-  "Furia",
-  "Grohk",
-  "Drogoz",
-  "Ruckus",
-  "Strix",
-  "Willo",
-  "Pip",
-  "Evie",
-  "Lian",
-  "Seris",
-  "Tyra",
-  "Raum",
-];
-const byName = new Map(
-  allChampions.map((champion) => [champion.name, champion]),
-);
-const champions = featuredNames
-  .map((name) => byName.get(name))
-  .filter((c): c is NonNullable<typeof c> => Boolean(c));
+import "../styles/section-base.css";
+
+// Champions in JSON order (single source of truth).
+const champions = allChampions;
 
 const imageFor = (slug: string) => {
   const base = `public/assets/home/champions/${slug}`;
@@ -74,7 +25,7 @@ const roleIcon: Record<string, string> = {
   </h1>
   <div class="champions-section__container">
     <div>
-      <div class="swiper-container swiper-container-horizontal">
+      <div class="swiper swiper-container swiper-container-horizontal home-champions-swiper">
         <div class="swiper-wrapper">
           {champions.map((champion) => (
             <div class="swiper-slide">
@@ -99,12 +50,62 @@ const roleIcon: Record<string, string> = {
             </div>
           ))}
         </div>
+
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
       </div>
     </div>
   </div>
 </section>
 
+<script>
+  import Swiper from "swiper";
+  import { FreeMode } from "swiper/modules";
+  import "swiper/css";
+  import "swiper/css/free-mode";
+
+  const el = document.querySelector<HTMLElement>(".home-champions-swiper");
+  if (el) {
+    new Swiper(el, {
+      slidesPerView: "auto",
+      centeredSlides: true,
+      loop: true,
+      speed: 500,
+      slideToClickedSlide: true,
+      pagination: false,
+      spaceBetween: 0,
+      navigation: false,
+      breakpoints: { 600: { spaceBetween: 0 } },
+    });
+  }
+</script>
+
 <style is:global>
+.swiper-container .swiper-notification {
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    z-index: -1000;
+}
+
+  .swiper-pagination {
+    position: absolute;
+    text-align: center;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    transition: 0.3s;
+    z-index: 10;
+  }
+
+  .swiper-wrapper {
+    transition-duration: 0ms;
+    transform: translate3d(-21052.5px, 0px, 0px);
+  }
+
   .champions-section__container {
     margin: 14rem 0;
     overflow: visible;
@@ -365,82 +366,3 @@ const roleIcon: Record<string, string> = {
     margin-left: -1.2rem;
   }
 </style>
-
-<!-- <script>
-  const container = document.querySelector<HTMLElement>(
-    ".home-champions .swiper-container",
-  );
-  const wrapper = container?.querySelector<HTMLElement>(".swiper-wrapper");
-  const slides = Array.from(wrapper?.children ?? []) as HTMLElement[];
-  const pagination =
-    container?.querySelector<HTMLElement>(".swiper-pagination");
-  const prev = container?.querySelector<HTMLElement>(".swiper-button-prev");
-  const next = container?.querySelector<HTMLElement>(".swiper-button-next");
-  let index = 0;
-
-  function visible() {
-    const w = container?.clientWidth ?? 0;
-    const slide = slides[0];
-    const sw = slide?.getBoundingClientRect().width ?? 300;
-    return Math.max(1, Math.round(w / sw));
-  }
-  function activeSlideWidth() {
-    const active = slides[index];
-    return (
-      active?.getBoundingClientRect().width ??
-      slides[0]?.getBoundingClientRect().width ??
-      300
-    );
-  }
-  function render() {
-    if (!wrapper || !container) return;
-    const offset = slides
-      .slice(0, index)
-      .reduce((sum, s) => sum + s.getBoundingClientRect().width, 0);
-    wrapper.style.transform = `translate3d(${-offset}px,0,0)`;
-    slides.forEach((s, i) =>
-      s.classList.toggle("swiper-slide-active", i === index),
-    );
-    pagination
-      ?.querySelectorAll(".swiper-pagination-bullet")
-      .forEach((b, i) =>
-        b.classList.toggle("swiper-pagination-bullet-active", i === index),
-      );
-    if (prev) prev.style.opacity = index === 0 ? ".5" : "1";
-    if (next)
-      next.style.opacity = index >= slides.length - visible() ? ".5" : "1";
-    void activeSlideWidth;
-  }
-  function go(i: number) {
-    index = Math.max(0, Math.min(i, slides.length - visible()));
-    render();
-  }
-  if (pagination) {
-    slides.forEach((_, i) => {
-      if (i > slides.length - visible()) return;
-      const bullet = document.createElement("span");
-      bullet.className = "swiper-pagination-bullet";
-      bullet.addEventListener("click", () => go(i));
-      pagination.appendChild(bullet);
-    });
-  }
-  prev?.addEventListener("click", () => go(index - 1));
-  next?.addEventListener("click", () => go(index + 1));
-  window.addEventListener("resize", render);
-  render();
-</script> -->
-<script>
-  import Swiper from 'swiper';
-  import 'swiper/css';
-
-  // Config deducida del CSS/markup original (slides de ancho fijo, activo centrado, en bucle).
-  document.querySelectorAll<HTMLElement>('[data-champions-swiper]').forEach((el) => {
-    new Swiper(el, {
-      loop: true,
-      centeredSlides: true,
-      slidesPerView: 'auto',
-      slideToClickedSlide: true,
-      grabCursor: true,
-    });
-  });
-</script>
