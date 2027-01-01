@@ -91,11 +91,9 @@
   background-color: #0c2f39;
   background-position: 50%;
   background-size: cover;
-  border: .5rem solid #fff;
-  border-radius: 30rem;
   display: none;
-  height: 13rem;
-  width: 13rem
+  height: 50rem;
+  width: 50rem
 }
 
 @media(max-width:599px) {
