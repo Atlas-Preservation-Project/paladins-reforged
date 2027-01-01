@@ -7,6 +7,8 @@ import {
 } from "../../data/champion-profiles";
 import "../../styles/champion-profile.css";
 
+export const prerender = true;
+
 export function getStaticPaths() {
     return championProfiles.map((profile) => ({
         params: { slug: profile.slug },
