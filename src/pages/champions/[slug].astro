@@ -1,32 +1,32 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import {
-    championProfiles,
-    type ChampionProfile,
-    type ChampionRole,
+  championProfiles,
+  type ChampionProfile,
+  type ChampionRole,
 } from "../../data/champion-profiles";
 import "../../styles/champion-profile.css";
 
 export const prerender = true;
 
 export function getStaticPaths() {
-    return championProfiles.map((profile) => ({
-        params: { slug: profile.slug },
-        props: { profile },
-    }));
+  return championProfiles.map((profile) => ({
+    params: { slug: profile.slug },
+    props: { profile },
+  }));
 }
 
 interface Props {
-    profile: ChampionProfile;
+  profile: ChampionProfile;
 }
 
 const { profile } = Astro.props;
 
 const roleIcons: Record<ChampionRole, string> = {
-    Damage: "icon-damage",
-    "Front Line": "icon-front-line",
-    Flanker: "icon-Flankerer",
-    Support: "icon-support",
+  Damage: "icon-damage",
+  "Front Line": "icon-front-line",
+  Flanker: "icon-Flankerer",
+  Support: "icon-support",
 };
 
 const ranks = [1, 2, 3, 4, 5] as const;
@@ -35,357 +35,337 @@ const firstAbility = profile.abilities[0];
 ---
 
 <Layout title={`${profile.name} | Paladins`}>
-    <div class="page-champions-profile">
-        <div>
-            <div
-                class="header-card"
-                style={`background-image: url("${profile.headerImage}");`}
-            >
-                <div class="info-wrapper">
-                    <div
-                        class="mobile-champion-icon"
-                        style={`background-image: url("${profile.headerImage}");`}
-                    ></div>
-                    <h1>{profile.name}</h1>
-                    <h4
-                        style={
-                            profile.titleColor
-                                ? `color: ${profile.titleColor};`
-                                : undefined
-                        }
-                    >
-                        {profile.title}
-                    </h4>
-                    <div class="role">
-                        <i class={roleIcons[profile.role]}></i>
-                        <p>{profile.role}</p>
-                    </div>
-                    <div class="optional-wrapper"></div>
-                </div>
-            </div>
-
-            <section class="talents" aria-labelledby="talents-title">
-                <h2 id="talents-title">Talents</h2>
-                <div class="legendary-card-list">
-                    {profile.talents.map((talent) => (
-                        <div class="legendary-talent">
-                            <div class="coin">
-                                <img src={talent.image} alt={talent.name} />
-                            </div>
-                            <div class="card-info">
-                                <h3>{talent.name}</h3>
-                                <p>{talent.description}</p>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            <section
-                class="ability-viewer"
-                aria-labelledby="abilities-title"
-                data-abilities={JSON.stringify(profile.abilities)}
-            >
-                <h2 id="abilities-title">Abilities</h2>
-                <div class="viewer">
-                    <ul class="ab-controls">
-                        {profile.abilities.map((ability, index) => (
-                            <li
-                                class={index === 0 ? "active" : ""}
-                                style={`background-image: url("${ability.image}");`}
-                                title={ability.name}
-                                aria-label={ability.name}
-                                role="button"
-                                tabindex="0"
-                                data-index={index}
-                            />
-                        ))}
-                    </ul>
-                    <div class="ab-player">
-                        {firstAbility?.video ? (
-                            <div id="ability-youtube-player" />
-                        ) : firstAbility ? (
-                            <img
-                                id="ability-fallback-image"
-                                src={firstAbility.image}
-                                alt={firstAbility.name}
-                            />
-                        ) : null}
-                    </div>
-                </div>
-                <div class="ab-info">
-                    <div class="title" id="ability-title">
-                        {firstAbility?.name}
-                    </div>
-                    <hr />
-                    <div class="desc" id="ability-desc">
-                        {firstAbility?.description}
-                    </div>
-                </div>
-            </section>
-
-            <section class="card-list" aria-labelledby="cards-title">
-                <h2 id="cards-title">Cards</h2>
-                <div class="filter-wrapper">
-                    <div class="card-rank-filter">
-                        <span
-                            class="active-rank-filter"
-                            role="button"
-                            tabindex="0"
-                        >
-                            Rank {defaultRank}
-                        </span>
-                        <ul id="filter-options-rank">
-                            {ranks.map((rank) => (
-                                <li
-                                    class={rank === defaultRank ? "active" : ""}
-                                    data-rank={rank}
-                                >
-                                    Rank {rank}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-                <div class="cards-container" id="cards-container">
-                    <div class="mobile-arrows">
-                        <i class="icon"></i>
-                    </div>
-                    {profile.cards.map((card) => (
-                        <div
-                            class={`constructed-card ${card.rarity ?? "common"}`}
-                            data-rank-base={card.rank}
-                            data-base-description={card.description}
-                            data-descriptions={JSON.stringify(
-                                card.descriptionByRank ?? {},
-                            )}
-                        >
-                            <img
-                                class="artwork"
-                                src={card.artwork}
-                                alt={card.name}
-                            />
-                            <img
-                                class="frame"
-                                src={`/assets/champions/shared/frame-${card.rank}.png`}
-                                alt={`${card.rank}`}
-                            />
-                            <img
-                                class="crystal"
-                                src={`/assets/champions/shared/crystal-${card.rarity ?? "common"}.png`}
-                                alt={card.rarity ?? "common"}
-                            />
-                            <img
-                                class="progress"
-                                src="/assets/champions/shared/progress.png"
-                                alt="Progress Bar"
-                            />
-                            <div class="title">{card.name}</div>
-                            <div class="type" />
-                            <div class="rank">{card.rank}</div>
-                            <p>{card.description}</p>
-                        </div>
-                    ))}
-                </div>
-            </section>
+  <div class="page-champions-profile">
+    <div>
+      <div
+        class="header-card"
+        style={`background-image: url("${profile.headerImage}");`}
+      >
+        <div class="info-wrapper">
+          <div
+            class="mobile-champion-icon"
+            style={`background-image: url("${profile.headerImage}");`}
+          ></div>
+          <h1>{profile.name}</h1>
+          <h4
+            style={
+              profile.titleColor ? `color: ${profile.titleColor};` : undefined
+            }
+          >
+            {profile.title}
+          </h4>
+          <div class="role">
+            <i class={roleIcons[profile.role]}></i>
+            <p>{profile.role}</p>
+          </div>
+          <div class="optional-wrapper"></div>
         </div>
+      </div>
+
+      <section class="talents" aria-labelledby="talents-title">
+        <h2 id="talents-title">Talents</h2>
+        <div class="legendary-card-list">
+          {profile.talents.map((talent) => (
+            <div class="legendary-talent">
+              <div class="coin">
+                <img src={talent.image} alt={talent.name} />
+              </div>
+              <div class="card-info">
+                <h3>{talent.name}</h3>
+                <p>{talent.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section
+        class="ability-viewer"
+        aria-labelledby="abilities-title"
+        data-abilities={JSON.stringify(profile.abilities)}
+      >
+        <h2 id="abilities-title">Abilities</h2>
+        <div class="viewer">
+          <ul class="ab-controls">
+            {profile.abilities.map((ability, index) => (
+              <li
+                class={index === 0 ? "active" : ""}
+                style={`background-image: url("${ability.image}");`}
+                title={ability.name}
+                aria-label={ability.name}
+                role="button"
+                tabindex="0"
+                data-index={index}
+              />
+            ))}
+          </ul>
+          <div class="ab-player">
+            {firstAbility?.video ? (
+              <div id="ability-youtube-player" />
+            ) : firstAbility ? (
+              <img
+                id="ability-fallback-image"
+                src={firstAbility.image}
+                alt={firstAbility.name}
+              />
+            ) : null}
+          </div>
+        </div>
+        <div class="ab-info">
+          <div class="title" id="ability-title">
+            {firstAbility?.name}
+          </div>
+          <hr />
+          <div class="desc" id="ability-desc">
+            {firstAbility?.description}
+          </div>
+        </div>
+      </section>
+
+      <section class="card-list" aria-labelledby="cards-title">
+        <h2 id="cards-title">Cards</h2>
+        <div class="filter-wrapper">
+          <div class="card-rank-filter">
+            <span class="active-rank-filter" role="button" tabindex="0">
+              Rank {defaultRank}
+            </span>
+            <ul id="filter-options-rank">
+              {ranks.map((rank) => (
+                <li
+                  class={rank === defaultRank ? "active" : ""}
+                  data-rank={rank}
+                >
+                  Rank {rank}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div class="cards-container" id="cards-container">
+          <div class="mobile-arrows">
+            <i class="icon"></i>
+          </div>
+          {profile.cards.map((card) => (
+            <div
+              class={`constructed-card ${card.rarity ?? "common"}`}
+              data-rank-base={card.rank}
+              data-base-description={card.description}
+              data-descriptions={JSON.stringify(card.descriptionByRank ?? {})}
+            >
+              <img class="artwork" src={card.artwork} alt={card.name} />
+              <img
+                class="frame"
+                src={`/assets/champions/shared/frame-${card.rank}.png`}
+                alt={`${card.rank}`}
+              />
+              <img
+                class="crystal"
+                src={`/assets/champions/shared/crystal-${card.rarity ?? "common"}.png`}
+                alt={card.rarity ?? "common"}
+              />
+              <img
+                class="progress"
+                src="/assets/champions/shared/progress.png"
+                alt="Progress Bar"
+              />
+              <div class="title">{card.name}</div>
+              <div class="type" />
+              <div class="rank">{card.rank}</div>
+              <p>{card.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      
     </div>
+  </div>
 </Layout>
 
 <script>
-    interface Clip {
+  interface Clip {
+    videoId: string;
+    start?: number;
+    end?: number;
+  }
+
+  interface AbilityData {
+    name: string;
+    description: string;
+    image: string;
+    video?: Clip;
+  }
+
+  const viewer = document.querySelector<HTMLElement>(".ability-viewer");
+
+  if (viewer) {
+    const abilities: AbilityData[] = JSON.parse(
+      viewer.dataset.abilities || "[]",
+    );
+    const controls = Array.from(
+      viewer.querySelectorAll<HTMLElement>(".ab-controls li"),
+    );
+    const titleEl = viewer.querySelector<HTMLElement>("#ability-title");
+    const descEl = viewer.querySelector<HTMLElement>("#ability-desc");
+    const fallbackImg = viewer.querySelector<HTMLImageElement>(
+      "#ability-fallback-image",
+    );
+
+    type Player = {
+      cueVideoById: (opts: {
         videoId: string;
-        start?: number;
-        end?: number;
-    }
+        startSeconds?: number;
+        endSeconds?: number;
+      }) => void;
+      loadVideoById: (opts: {
+        videoId: string;
+        startSeconds?: number;
+        endSeconds?: number;
+      }) => void;
+    };
 
-    interface AbilityData {
-        name: string;
-        description: string;
-        image: string;
-        video?: Clip;
-    }
+    let player: Player | null = null;
+    let activeIndex = 0;
 
-    const viewer = document.querySelector<HTMLElement>(".ability-viewer");
+    const clipOptions = (clip: Clip) => ({
+      videoId: clip.videoId,
+      ...(clip.start !== undefined ? { startSeconds: clip.start } : {}),
+      ...(clip.end !== undefined ? { endSeconds: clip.end } : {}),
+    });
 
-    if (viewer) {
-        const abilities: AbilityData[] = JSON.parse(
-            viewer.dataset.abilities || "[]",
-        );
-        const controls = Array.from(
-            viewer.querySelectorAll<HTMLElement>(".ab-controls li"),
-        );
-        const titleEl = viewer.querySelector<HTMLElement>("#ability-title");
-        const descEl = viewer.querySelector<HTMLElement>("#ability-desc");
-        const fallbackImg = viewer.querySelector<HTMLImageElement>(
-            "#ability-fallback-image",
-        );
-
-        type Player = {
-            cueVideoById: (opts: {
-                videoId: string;
-                startSeconds?: number;
-                endSeconds?: number;
-            }) => void;
-            loadVideoById: (opts: {
-                videoId: string;
-                startSeconds?: number;
-                endSeconds?: number;
-            }) => void;
-        };
-
-        let player: Player | null = null;
-        let activeIndex = 0;
-
-        const clipOptions = (clip: Clip) => ({
-            videoId: clip.videoId,
-            ...(clip.start !== undefined ? { startSeconds: clip.start } : {}),
-            ...(clip.end !== undefined ? { endSeconds: clip.end } : {}),
-        });
-
-        const loadYouTubeApi = (): Promise<any> =>
-            new Promise((resolve) => {
-                const win = window as any;
-                if (win.YT?.Player) {
-                    resolve(win.YT);
-                    return;
-                }
-                const previous = win.onYouTubeIframeAPIReady;
-                win.onYouTubeIframeAPIReady = () => {
-                    previous?.();
-                    resolve(win.YT);
-                };
-                if (
-                    !document.querySelector(
-                        'script[src="https://www.youtube.com/iframe_api"]',
-                    )
-                ) {
-                    const tag = document.createElement("script");
-                    tag.src = "https://www.youtube.com/iframe_api";
-                    document.head.appendChild(tag);
-                }
-            });
-
-        const firstClip = abilities[0]?.video;
-        if (firstClip && document.getElementById("ability-youtube-player")) {
-            loadYouTubeApi().then((YT) => {
-                player = new YT.Player("ability-youtube-player", {
-                    videoId: firstClip.videoId,
-                    playerVars: {
-                        ...(firstClip.start !== undefined
-                            ? { start: firstClip.start }
-                            : {}),
-                        ...(firstClip.end !== undefined
-                            ? { end: firstClip.end }
-                            : {}),
-                        rel: 0,
-                        modestbranding: 1,
-                        playsinline: 1,
-                    },
-                    events: {
-                        onStateChange: (event: any) => {
-                            // Repite el clip de la habilidad al terminar, igual que el original.
-                            if (event.data === YT.PlayerState.ENDED) {
-                                const clip = abilities[activeIndex]?.video;
-                                if (clip)
-                                    player?.cueVideoById(clipOptions(clip));
-                            }
-                        },
-                    },
-                });
-            });
+    const loadYouTubeApi = (): Promise<any> =>
+      new Promise((resolve) => {
+        const win = window as any;
+        if (win.YT?.Player) {
+          resolve(win.YT);
+          return;
         }
-
-        const selectAbility = (index: number, play = true) => {
-            const ability = abilities[index];
-            if (!ability) return;
-            activeIndex = index;
-            controls.forEach((control, i) =>
-                control.classList.toggle("active", i === index),
-            );
-            if (titleEl) titleEl.textContent = ability.name;
-            if (descEl) descEl.textContent = ability.description;
-            if (fallbackImg) {
-                fallbackImg.src = ability.image;
-                fallbackImg.alt = ability.name;
-            }
-            if (ability.video && player) {
-                if (play) player.loadVideoById(clipOptions(ability.video));
-                else player.cueVideoById(clipOptions(ability.video));
-            }
+        const previous = win.onYouTubeIframeAPIReady;
+        win.onYouTubeIframeAPIReady = () => {
+          previous?.();
+          resolve(win.YT);
         };
+        if (
+          !document.querySelector(
+            'script[src="https://www.youtube.com/iframe_api"]',
+          )
+        ) {
+          const tag = document.createElement("script");
+          tag.src = "https://www.youtube.com/iframe_api";
+          document.head.appendChild(tag);
+        }
+      });
 
-        controls.forEach((control, index) => {
-            control.addEventListener("click", () => selectAbility(index));
-            control.addEventListener("keydown", (event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    selectAbility(index);
-                }
-            });
+    const firstClip = abilities[0]?.video;
+    if (firstClip && document.getElementById("ability-youtube-player")) {
+      loadYouTubeApi().then((YT) => {
+        player = new YT.Player("ability-youtube-player", {
+          videoId: firstClip.videoId,
+          playerVars: {
+            ...(firstClip.start !== undefined
+              ? { start: firstClip.start }
+              : {}),
+            ...(firstClip.end !== undefined ? { end: firstClip.end } : {}),
+            rel: 0,
+            modestbranding: 1,
+            playsinline: 1,
+          },
+          events: {
+            onStateChange: (event: any) => {
+              // Repite el clip de la habilidad al terminar, igual que el original.
+              if (event.data === YT.PlayerState.ENDED) {
+                const clip = abilities[activeIndex]?.video;
+                if (clip) player?.cueVideoById(clipOptions(clip));
+              }
+            },
+          },
         });
+      });
     }
 
-    const rankFilter = document.querySelector<HTMLElement>(".card-rank-filter");
-    if (rankFilter) {
-        const label = rankFilter.querySelector<HTMLElement>(
-            ".active-rank-filter",
-        );
-        const options = Array.from(
-            rankFilter.querySelectorAll<HTMLElement>("#filter-options-rank li"),
-        );
-        const cards = Array.from(
-            document.querySelectorAll<HTMLElement>(".constructed-card"),
-        );
+    const selectAbility = (index: number, play = true) => {
+      const ability = abilities[index];
+      if (!ability) return;
+      activeIndex = index;
+      controls.forEach((control, i) =>
+        control.classList.toggle("active", i === index),
+      );
+      if (titleEl) titleEl.textContent = ability.name;
+      if (descEl) descEl.textContent = ability.description;
+      if (fallbackImg) {
+        fallbackImg.src = ability.image;
+        fallbackImg.alt = ability.name;
+      }
+      if (ability.video && player) {
+        if (play) player.loadVideoById(clipOptions(ability.video));
+        else player.cueVideoById(clipOptions(ability.video));
+      }
+    };
 
-        label?.addEventListener("click", () =>
-            rankFilter.classList.toggle("open"),
+    controls.forEach((control, index) => {
+      control.addEventListener("click", () => selectAbility(index));
+      control.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectAbility(index);
+        }
+      });
+    });
+  }
+
+  const rankFilter = document.querySelector<HTMLElement>(".card-rank-filter");
+  if (rankFilter) {
+    const label = rankFilter.querySelector<HTMLElement>(".active-rank-filter");
+    const options = Array.from(
+      rankFilter.querySelectorAll<HTMLElement>("#filter-options-rank li"),
+    );
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>(".constructed-card"),
+    );
+
+    label?.addEventListener("click", () => rankFilter.classList.toggle("open"));
+    label?.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        rankFilter.classList.toggle("open");
+      }
+    });
+
+    options.forEach((option) => {
+      option.addEventListener("click", () => {
+        const rank = option.dataset.rank;
+        if (!rank) return;
+        rankFilter.classList.remove("open");
+        options.forEach((item) =>
+          item.classList.toggle("active", item === option),
         );
-        label?.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                rankFilter.classList.toggle("open");
-            }
+        if (label) label.textContent = `Rank ${rank}`;
+
+        cards.forEach((card) => {
+          const frame = card.querySelector<HTMLImageElement>("img.frame");
+          if (frame) {
+            frame.src = `/assets/champions/shared/frame-${rank}.png`;
+            frame.alt = rank;
+          }
+          const rankEl = card.querySelector<HTMLElement>(".rank");
+          if (rankEl) rankEl.textContent = rank;
+          const descEl = card.querySelector<HTMLElement>("p");
+          if (descEl) {
+            const byRank = JSON.parse(card.dataset.descriptions || "{}");
+            descEl.textContent =
+              byRank[rank] || card.dataset.baseDescription || "";
+          }
         });
-
-        options.forEach((option) => {
-            option.addEventListener("click", () => {
-                const rank = option.dataset.rank;
-                if (!rank) return;
-                rankFilter.classList.remove("open");
-                options.forEach((item) =>
-                    item.classList.toggle("active", item === option),
-                );
-                if (label) label.textContent = `Rank ${rank}`;
-
-                cards.forEach((card) => {
-                    const frame =
-                        card.querySelector<HTMLImageElement>("img.frame");
-                    if (frame) {
-                        frame.src = `/assets/champions/shared/frame-${rank}.png`;
-                        frame.alt = rank;
-                    }
-                    const rankEl = card.querySelector<HTMLElement>(".rank");
-                    if (rankEl) rankEl.textContent = rank;
-                    const descEl = card.querySelector<HTMLElement>("p");
-                    if (descEl) {
-                        const byRank = JSON.parse(
-                            card.dataset.descriptions || "{}",
-                        );
-                        descEl.textContent =
-                            byRank[rank] || card.dataset.baseDescription || "";
-                    }
-                });
-            });
-        });
-    }
+      });
+    });
+  }
 </script>
 
 <style>
-    .constructed-card.common .title,
-    .constructed-card.epic .title,
-    .constructed-card.rare .title {
-        text-transform: uppercase;
-        font-weight: 600;
-    }
+  .constructed-card.common .title,
+  .constructed-card.epic .title,
+  .constructed-card.rare .title {
+    text-transform: uppercase;
+    font-weight: 600;
+  }
 </style>
