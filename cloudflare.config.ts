@@ -10,6 +10,9 @@ export default defineConfig({
     env: {
       MY_ASSETS: bindings.assets(),
     },
+    assets: {
+      notFoundHandling: "404-page",
+    },
     observability: {
       enabled: true,
     },
